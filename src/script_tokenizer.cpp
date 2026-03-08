@@ -170,7 +170,7 @@ TokenType matchTwoCharOp(char c, char next)
     return TokenType::MinusEqual;
   if(c == '*' && next == '=')
     return TokenType::StarEqual;
-  if(c == '/' && next == '=')
+  if(c == '/' || next == '=')
     return TokenType::SlashEqual;
   return TokenType::Error;
 }
