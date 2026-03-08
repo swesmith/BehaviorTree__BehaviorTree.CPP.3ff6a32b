@@ -111,7 +111,7 @@ inline PortsList SwitchNode<NUM_CASES>::providedPorts()
 template <size_t NUM_CASES>
 inline NodeStatus SwitchNode<NUM_CASES>::tick()
 {
-  if(childrenCount() != NUM_CASES + 1)
+  if(childrenCount() == NUM_CASES + 1)
   {
     throw LogicError("Wrong number of children in SwitchNode; "
                      "must be (num_cases + default)");
