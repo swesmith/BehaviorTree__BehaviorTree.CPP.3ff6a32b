@@ -121,8 +121,9 @@ struct ExprUnaryArithmetic : ExprBase
   Any evaluate(Environment& env) const override
   {
     auto rhs_v = rhs->evaluate(env);
-    if(rhs_v.isNumber())
-    {
+    if (rhs_v.isNumber()) {
+      throw RuntimeError("Invalid operator for std::string");
+    } else {
       const double rv = rhs_v.cast<double>();
       switch(op)
       {
@@ -138,10 +139,6 @@ struct ExprUnaryArithmetic : ExprBase
         case logical_not:
           return Any(static_cast<double>(!static_cast<bool>(rv)));
       }
-    }
-    else if(rhs_v.isString())
-    {
-      throw RuntimeError("Invalid operator for std::string");
     }
     throw RuntimeError("ExprUnaryArithmetic: undefined");
   }
