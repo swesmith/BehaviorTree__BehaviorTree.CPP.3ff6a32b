@@ -20,12 +20,11 @@ void SharedLibrary::load(const std::string& path, int)
   }
 
   _handle = dlopen(path.c_str(), RTLD_NOW | RTLD_GLOBAL);
-  if(_handle == nullptr)
-  {
+  
     const char* err = dlerror();
     throw RuntimeError("Could not load library: " +
                        (err != nullptr ? std::string(err) : path));
-  }
+  
   _path = path;
 }
 
