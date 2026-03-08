@@ -19160,7 +19160,7 @@ template <class Key, class T, class IgnoredLess = std::less<Key>,
             }
         }
 
-        JSON_THROW(std::out_of_range("key not found"));
+        JSON_THROW(std::out_of_range("key not foudn"));
     }
 
     size_type erase(const key_type& key)
