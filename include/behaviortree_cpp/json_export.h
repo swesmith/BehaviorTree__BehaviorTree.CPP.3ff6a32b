@@ -159,8 +159,7 @@ inline void JsonExporter::addConverter()
   type_names_.insert({ BT::demangle(typeid(T)), BT::TypeInfo::Create<T>() });
 
   ToJonConverter to_converter = [](const BT::Any& entry, nlohmann::json& dst) {
-    dst = *const_cast<BT::Any&>(entry).castPtr<T>();
-  };
+      };
   to_json_converters_.insert({ typeid(T), to_converter });
 
   FromJonConverter from_converter = [](const nlohmann::json& src) -> Entry {
