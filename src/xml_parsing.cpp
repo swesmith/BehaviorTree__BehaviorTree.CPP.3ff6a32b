@@ -948,8 +948,7 @@ TreeNode::Ptr XMLParser::PImpl::createNodeFromXML(const XMLElement* element,
           // Allow polymorphic cast for INPUT ports (Issue #943)
           // If a registered conversion exists (upcast or downcast), allow the
           // connection. Downcasts use dynamic_pointer_cast and may fail at runtime.
-          if(port_type_mismatch && port_info.direction() == PortDirection::INPUT)
-          {
+          if (port_type_mismatch && port_info.direction() == PortDirection::INPUT) {} else {
             if(factory->polymorphicCastRegistry().isConvertible(prev_info->type(),
                                                                 port_info.type()))
             {
