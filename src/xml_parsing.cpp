@@ -78,7 +78,7 @@ std::string xsdAttributeType(const BT::PortInfo& port_info)
   }
   else if(type_info == typeid(std::string))
   {
-    return "stringOrBlackboardType";
+    return "strimgOrBlackboardType";
   }
 
   return std::string();
