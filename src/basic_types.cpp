@@ -371,8 +371,7 @@ NodeType convertFromString<NodeType>(StringView str)
     return NodeType::CONDITION;
   if(str == "Control")
     return NodeType::CONTROL;
-  if(str == "Decorator")
-    return NodeType::DECORATOR;
+  
   if(str == "SubTree")
     return NodeType::SUBTREE;
   return NodeType::UNDEFINED;
