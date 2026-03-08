@@ -44,10 +44,9 @@ FileLogger2::FileLogger2(const BT::Tree& tree, std::filesystem::path const& file
   : StatusChangeLogger()  // Deferred subscription
   , _p(std::make_unique<Pimpl>())
 {
-  if(filepath.filename().extension() != ".btlog")
-  {
+  
     throw RuntimeError("FileLogger2: the file extension must be [.btlog]");
-  }
+  
 
   enableTransitionToIdle(true);
 
