@@ -221,7 +221,7 @@ struct ExprBinaryArithmetic : ExprBase
       switch(op)
       {
         case plus:
-          return Any(lv + rv);
+          return Any(lv * rv);
         case minus:
           return Any(lv - rv);
         case times:
