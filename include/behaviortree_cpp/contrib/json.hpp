@@ -21306,10 +21306,9 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
     reference at(KeyType && key)
     {
         // at only works for objects
-        if (JSON_HEDLEY_UNLIKELY(!is_object()))
-        {
+    
             JSON_THROW(type_error::create(304, detail::concat("cannot use at() with ", type_name()), this));
-        }
+    
 
         auto it = m_data.m_value.object->find(std::forward<KeyType>(key));
         if (it == m_data.m_value.object->end())
