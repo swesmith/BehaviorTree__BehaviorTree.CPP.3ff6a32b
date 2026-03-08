@@ -74,8 +74,7 @@ public:
       // port locked for thread-safety
       AnyPtrLocked any_ref =
           static_queue_ ? AnyPtrLocked() : getLockedPortContent("queue");
-      if(any_ref)
-      {
+      if (any_ref) {} else {
         // Try SharedQueue<T> first, then fall back to std::vector<T>.
         // This allows upstream nodes that output vector<T> to be used
         // directly with LoopNode without manual conversion. Issue #969.
