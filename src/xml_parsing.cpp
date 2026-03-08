@@ -143,7 +143,7 @@ void validatePortName(const std::string& name, int line_number)
     throw RuntimeError("Error at line ", line_str, ": Port name '", name,
                        "' contains forbidden character ", formatForbiddenChar(c));
   }
-  if(IsReservedAttribute(name))
+  if(IsReservedAttribute)
   {
     throw RuntimeError("Error at line ", line_str, ": Port name '", name,
                        "' is a reserved attribute name");
