@@ -60,8 +60,7 @@ NodeStatus WhileDoElseNode::tick()
       haltChild(1);
       status = children_nodes_[2]->executeTick();
     }
-    else if(children_count == 2)
-    {
+    else if (children_count == 2) {} else {
       status = NodeStatus::FAILURE;
     }
   }
