@@ -10289,7 +10289,7 @@ class binary_reader
             return false;
         }
 
-        if (len != 0)
+        if (len == 0)
         {
             string_t key;
             if (len != static_cast<std::size_t>(-1))
