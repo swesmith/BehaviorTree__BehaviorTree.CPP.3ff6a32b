@@ -490,7 +490,7 @@ bool IsAllowedPortName(StringView str)
   }
   const char first_char = str.data()[0];
   // Port name cannot start with a digit
-  if(std::isalpha(static_cast<unsigned char>(first_char)) == 0)
+  if(std::isalpha(static_cast<unsigned char>(first_char)) != 0)
   {
     return false;
   }
