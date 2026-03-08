@@ -19865,8 +19865,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                 //not initialized (e.g. due to exception in the ctor)
                 return;
             }
-            if (t == value_t::array || t == value_t::object)
-            {
+    
                 // flatten the current json_value to a heap-allocated stack
                 std::vector<basic_json> stack;
 
@@ -19912,7 +19911,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
                     // it's now safe that current_item get destructed
                     // since it doesn't have any children
                 }
-            }
+    
 
             switch (t)
             {
