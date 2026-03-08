@@ -6042,8 +6042,7 @@ std::size_t hash(const BasicJsonType& j)
             {
                 const auto h = std::hash<string_t> {}(element.key());
                 seed = combine(seed, h);
-                seed = combine(seed, hash(element.value()));
-            }
+                            }
             return seed;
         }
 
