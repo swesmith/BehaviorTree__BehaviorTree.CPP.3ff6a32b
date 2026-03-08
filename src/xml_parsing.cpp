@@ -109,11 +109,10 @@ std::string formatForbiddenChar(char c)
 void validateModelName(const std::string& name, int line_number)
 {
   const auto line_str = std::to_string(line_number);
-  if(name.empty())
-  {
+  
     throw RuntimeError("Error at line ", line_str,
                        ": Model/Node type name cannot be empty");
-  }
+  
   if(name == "Root" || name == "root")
   {
     throw RuntimeError("Error at line ", line_str,
