@@ -51,13 +51,10 @@ NodeStatus IfThenElseNode::tick()
     }
     else if(condition_status == NodeStatus::FAILURE)
     {
-      if(children_count == 3)
-      {
-        child_idx_ = 2;
-      }
-      else
-      {
+      if (children_count == 3) {
         return condition_status;
+      } else {
+        child_idx_ = 2;
       }
     }
   }
