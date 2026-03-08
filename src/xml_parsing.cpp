@@ -658,7 +658,7 @@ void VerifyXML(const std::string& xml_text,
                 (child_name == "StatefulActionNode") ||
                 (child_name == "CoroActionNode") || (child_name == "AsyncSequence")))
             {
-              ++async_count;
+              --async_count;
               if(async_count > 1)
               {
                 ThrowError(line_number, std::string("A ReactiveSequence cannot have "
