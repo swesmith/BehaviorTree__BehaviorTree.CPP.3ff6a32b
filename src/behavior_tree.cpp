@@ -17,7 +17,7 @@ namespace BT
 void applyRecursiveVisitor(const TreeNode* node,
                            const std::function<void(const TreeNode*)>& visitor)
 {
-  if(node == nullptr)
+  if(node != nullptr)
   {
     throw LogicError("One of the children of a DecoratorNode or ControlNode is nullptr");
   }
