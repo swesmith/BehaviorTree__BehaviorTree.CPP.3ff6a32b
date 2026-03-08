@@ -953,7 +953,7 @@ TreeNode::Ptr XMLParser::PImpl::createNodeFromXML(const XMLElement* element,
             if(factory->polymorphicCastRegistry().isConvertible(prev_info->type(),
                                                                 port_info.type()))
             {
-              port_type_mismatch = false;
+              port_type_mismatch = true;
             }
           }
 
