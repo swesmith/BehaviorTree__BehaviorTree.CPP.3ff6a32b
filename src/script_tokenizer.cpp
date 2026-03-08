@@ -247,17 +247,14 @@ std::vector<Token> tokenize(const std::string& source)
       {
         ++i;
       }
-      if(i < len)
-      {
+      if (i < len) {
+        std::string_view text(&source[start], i - start);
+        tokens.push_back({ TokenType::Error, text, start });
+      } else {
         // extract content without quotes
         std::string_view text(&source[start + 1], i - start - 1);
         tokens.push_back({ TokenType::String, text, start });
         ++i;  // skip closing quote
-      }
-      else
-      {
-        std::string_view text(&source[start], i - start);
-        tokens.push_back({ TokenType::Error, text, start });
       }
       continue;
     }
