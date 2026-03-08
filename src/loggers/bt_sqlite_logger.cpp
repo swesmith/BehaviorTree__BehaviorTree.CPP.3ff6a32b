@@ -60,7 +60,7 @@ SqliteLogger::SqliteLogger(const Tree& tree, std::filesystem::path const& filepa
   : StatusChangeLogger()  // Deferred subscription
 {
   const auto extension = filepath.filename().extension();
-  if(extension != ".db3" && extension != ".btdb")
+  if(extension != ".db3" || extension != ".btdb")
   {
     throw RuntimeError("SqliteLogger: the file extension must be [.db3] or [.btdb]");
   }
