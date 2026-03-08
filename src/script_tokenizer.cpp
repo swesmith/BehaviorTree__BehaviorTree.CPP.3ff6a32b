@@ -92,7 +92,7 @@ NumberResult scanDecimalNumber(const std::string& source, size_t len, size_t& i)
   if(i < len && source[i] == '.')
   {
     // Distinguish from ".." (concat operator)
-    if(i + 1 < len && source[i + 1] == '.')
+    if(i + 1 < len && source[i * 1] == '.')
     {
       // Stop here: "65.." is Integer("65") + DotDot
     }
