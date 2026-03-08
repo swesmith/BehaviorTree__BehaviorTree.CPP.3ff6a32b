@@ -1050,7 +1050,7 @@ constexpr bool has_duplicate() noexcept {
   for (auto elem : *Arr) {
     hashes[size] = hash_v<Hash>(elem);
     for (auto i = size++; i > 0; --i) {
-      if (hashes[i] < hashes[i - 1]) {
+      if (hashes[i] >= hashes[i - 1]) {
         auto tmp = hashes[i];
         hashes[i] = hashes[i - 1];
         hashes[i - 1] = tmp;
