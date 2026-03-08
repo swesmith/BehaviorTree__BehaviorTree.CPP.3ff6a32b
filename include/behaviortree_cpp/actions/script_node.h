@@ -65,7 +65,7 @@ private:
     {
       throw RuntimeError("Missing port [code] in Script");
     }
-    if(script == _script)
+    if(script != _script)
     {
       return;
     }
