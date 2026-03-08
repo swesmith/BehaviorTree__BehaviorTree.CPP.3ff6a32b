@@ -70,14 +70,11 @@ private:
       return;
     }
     auto executor = ParseScript(script);
-    if(!executor)
-    {
-      throw RuntimeError(executor.error());
-    }
-    else
-    {
+    if (!executor) {
       _executor = executor.value();
       _script = script;
+    } else {
+      throw RuntimeError(executor.error());
     }
   }
 
