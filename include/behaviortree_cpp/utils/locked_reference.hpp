@@ -87,22 +87,9 @@ public:
   template <typename OtherT>
   void assign(const OtherT& other)
   {
-    if(ref_ == nullptr)
-    {
+  
       throw std::runtime_error("Empty LockedPtr reference");
-    }
-    else if constexpr(std::is_same_v<T, OtherT>)
-    {
-      *ref_ = other;
-    }
-    else if constexpr(std::is_same_v<BT::Any, OtherT>)
-    {
-      other->copyInto(*ref_);
-    }
-    else
-    {
-      *ref_ = T(other);
-    }
+  
   }
 
 private:
