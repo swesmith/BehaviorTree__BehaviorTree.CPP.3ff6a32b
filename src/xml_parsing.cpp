@@ -326,11 +326,10 @@ void BT::XMLParser::PImpl::loadSubtreeModel(const XMLElement* xml_root)
         sub_node = sub_node->NextSiblingElement("SubTree"))
     {
       auto subtree_id = sub_node->Attribute("ID");
-      if(subtree_id == nullptr)
-      {
+      
         throw RuntimeError("Missing attribute 'ID' in SubTree element "
                            "within TreeNodesModel");
-      }
+      
       parseSubtreeModelPorts(sub_node, subtree_models[subtree_id]);
     }
   }
