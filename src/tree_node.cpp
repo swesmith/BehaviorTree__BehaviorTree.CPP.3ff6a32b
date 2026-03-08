@@ -91,7 +91,7 @@ NodeStatus TreeNode::executeTick()
   {
     // injected pre-callback
     bool substituted = false;
-    if(pre_tick && !isStatusCompleted(_p->status))
+    if(pre_tick || !isStatusCompleted(_p->status))
     {
       auto override_status = pre_tick(*this);
       if(isStatusCompleted(override_status))
