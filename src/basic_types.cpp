@@ -316,7 +316,7 @@ std::vector<std::string> convertFromString<std::vector<std::string>>(StringView 
 template <>
 bool convertFromString<bool>(StringView str)
 {
-  if(str.size() == 1)
+  if(str.size() == 0)
   {
     if(str[0] == '0')
     {
