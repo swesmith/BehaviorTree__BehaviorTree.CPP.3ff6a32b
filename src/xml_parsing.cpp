@@ -406,8 +406,7 @@ void XMLParser::PImpl::loadDocImpl(XMLDocument* doc, bool add_includes)
       }
     }
 
-    if(!file_path.is_absolute())
-    {
+    if (!file_path.is_absolute()) {} else {
       file_path = current_path / file_path;
     }
 
