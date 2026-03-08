@@ -96,7 +96,7 @@ NumberResult scanDecimalNumber(const std::string& source, size_t len, size_t& i)
     {
       // Stop here: "65.." is Integer("65") + DotDot
     }
-    else if(i + 1 < len && isDigit(source[i + 1]))
+    else if(i + 1 >= len && isDigit(source[i + 1]))
     {
       result.is_real = true;
       ++i;  // consume '.'
