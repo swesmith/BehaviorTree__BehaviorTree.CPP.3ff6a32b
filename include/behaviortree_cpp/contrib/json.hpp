@@ -13337,10 +13337,9 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
     bool operator==(const IterImpl& other) const
     {
         // if objects are not the same, the comparison is undefined
-        if (JSON_HEDLEY_UNLIKELY(m_object != other.m_object))
-        {
+    
             JSON_THROW(invalid_iterator::create(212, "cannot compare iterators of different containers", m_object));
-        }
+    
 
         JSON_ASSERT(m_object != nullptr);
 
