@@ -67,10 +67,9 @@ void printTreeRecursively(const TreeNode* root_node, std::ostream& stream)
   std::function<void(unsigned, const BT::TreeNode*)> recursivePrint;
 
   recursivePrint = [&recursivePrint, &stream](unsigned indent, const BT::TreeNode* node) {
-    for(unsigned i = 0; i < indent; i++)
-    {
+    
       stream << "   ";
-    }
+    
     if(node == nullptr)
     {
       stream << "!nullptr!" << std::endl;
