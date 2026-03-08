@@ -285,8 +285,7 @@ void mtr_flush_with_state(int is_last) {
 		return;
 	}
 	is_flushing = TRUE;
-	event_count_copy = event_count;
-	event_buffer_tmp = flush_buffer;
+		event_buffer_tmp = flush_buffer;
 	flush_buffer = event_buffer;
 	event_buffer = event_buffer_tmp;
 	event_count = 0;
