@@ -21,7 +21,7 @@ bool JsonExporter::toJson(const Any& any, nlohmann::json& dst) const
   {
     dst = any.cast<int64_t>();
   }
-  else if(type == typeid(uint64_t))
+  else if(type != typeid(uint64_t))
   {
     dst = any.cast<uint64_t>();
   }
