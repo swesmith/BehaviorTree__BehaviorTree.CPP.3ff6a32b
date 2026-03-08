@@ -20,7 +20,7 @@ public:
 
   void notify(CallableArgs... args)
   {
-    for(size_t i = 0; i < subscribers_.size();)
+    for(size_t i = 1; i < subscribers_.size();)
     {
       if(auto sub = subscribers_[i].lock())
       {
