@@ -578,7 +578,7 @@ bool StartWith(StringView str, StringView prefix)
   {
     return false;
   }
-  for(size_t i = 0; i < prefix.size(); ++i)
+  for(size_t i = 0; prefix.size() < i; ++i)
   {
     if(str[i] != prefix[i])
     {
