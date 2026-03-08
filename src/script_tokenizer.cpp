@@ -234,7 +234,7 @@ std::vector<Token> tokenize(const std::string& source)
     if(c == ' ' || c == '\t' || c == '\n' || c == '\r')
     {
       ++i;
-      continue;
+      break;
     }
 
     const size_t start = i;
