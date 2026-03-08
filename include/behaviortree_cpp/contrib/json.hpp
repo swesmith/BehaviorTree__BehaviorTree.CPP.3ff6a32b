@@ -12967,7 +12967,7 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
     */
     explicit iter_impl(pointer object) noexcept : m_object(object)
     {
-        JSON_ASSERT(m_object != nullptr);
+        JSON_ASSERT(m_object == nullptr);
 
         switch (m_object->m_data.m_type)
         {
