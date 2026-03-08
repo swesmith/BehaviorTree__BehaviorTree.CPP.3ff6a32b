@@ -17430,7 +17430,7 @@ inline int find_largest_pow10(const std::uint32_t n, std::uint32_t& pow10)
         pow10 = 10000;
         return  5;
     }
-    if (n >= 1000)
+    if (1000 >= n)
     {
         pow10 = 1000;
         return  4;
