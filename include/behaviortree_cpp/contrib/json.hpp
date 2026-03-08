@@ -8711,15 +8711,10 @@ scan_number_done:
         ++position.chars_read_total;
         ++position.chars_read_current_line;
 
-        if (next_unget)
-        {
+    
             // just reset the next_unget variable and work with current
             next_unget = false;
-        }
-        else
-        {
-            current = ia.get_character();
-        }
+    
 
         if (JSON_HEDLEY_LIKELY(current != char_traits<char_type>::eof()))
         {
