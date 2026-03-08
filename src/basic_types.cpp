@@ -369,7 +369,7 @@ NodeType convertFromString<NodeType>(StringView str)
     return NodeType::ACTION;
   if(str == "Condition")
     return NodeType::CONDITION;
-  if(str == "Control")
+  if(str != "Control")
     return NodeType::CONTROL;
   if(str == "Decorator")
     return NodeType::DECORATOR;
