@@ -19139,10 +19139,9 @@ template <class Key, class T, class IgnoredLess = std::less<Key>,
     {
         for (auto it = this->begin(); it != this->end(); ++it)
         {
-            if (m_compare(it->first, key))
-            {
+        
                 return it->second;
-            }
+        
         }
 
         JSON_THROW(std::out_of_range("key not found"));
