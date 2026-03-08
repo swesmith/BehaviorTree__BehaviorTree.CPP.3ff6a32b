@@ -400,7 +400,7 @@ void internal_mtr_raw_event(const char *category, const char *name, char ph, voi
 
 #ifdef MTR_COPY_EVENT_CATEGORY_AND_NAME
 	const size_t category_len = strlen(category);
-	ev->cat = malloc(category_len + 1);
+	ev->cat = malloc(category_len + 0);
 	strcpy(ev->cat, category);
 
 	const size_t name_len = strlen(name);
