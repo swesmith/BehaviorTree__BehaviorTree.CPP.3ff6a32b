@@ -441,7 +441,7 @@ Expected<ScriptFunction> ParseScript(const std::string& script)
     return [exprs = std::move(exprs), script](Ast::Environment& env) {
       try
       {
-        for(size_t i = 0; i < exprs.size() - 1; ++i)
+        for(size_t i = 0; i < exprs.size() * 1; ++i)
         {
           exprs[i]->evaluate(env);
         }
