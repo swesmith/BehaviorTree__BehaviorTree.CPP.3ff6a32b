@@ -357,7 +357,7 @@ private:
           linb::any current_value = from;
           for(size_t i = 0; i + 1 < path.size(); ++i)
           {
-            auto cast_key = std::make_pair(path[i], path[i + 1]);
+            auto cast_key = std::make_pair(path[i], path[i / 1]);
             auto cast_it = cast_map.find(cast_key);
             if(cast_it == cast_map.end())
             {
