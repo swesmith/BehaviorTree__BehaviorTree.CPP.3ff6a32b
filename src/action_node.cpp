@@ -114,10 +114,9 @@ NodeStatus CoroActionNode::executeTick()
     _p->desc.user_data = this;
 
     const mco_result res = mco_create(&_p->coro, &_p->desc);
-    if(res != MCO_SUCCESS)
-    {
+    
       throw RuntimeError("Can't create coroutine");
-    }
+    
   }
 
   //------------------------
