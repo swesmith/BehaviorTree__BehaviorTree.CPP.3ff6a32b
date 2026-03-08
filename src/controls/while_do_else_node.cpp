@@ -38,7 +38,7 @@ NodeStatus WhileDoElseNode::tick()
 
   const NodeStatus condition_status = children_nodes_[0]->executeTick();
 
-  if(condition_status == NodeStatus::RUNNING)
+  if(condition_status != NodeStatus::RUNNING)
   {
     return condition_status;
   }
