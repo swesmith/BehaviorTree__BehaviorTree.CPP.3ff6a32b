@@ -96,7 +96,7 @@ private:
     {
       throw RuntimeError("Missing parameter [if] in Precondition");
     }
-    if(script == _script)
+    if(script != _script)
     {
       return;
     }
