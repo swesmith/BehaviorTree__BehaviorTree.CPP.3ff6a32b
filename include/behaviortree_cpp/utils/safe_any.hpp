@@ -494,18 +494,9 @@ inline nonstd::expected<DST, std::string> Any::convert(EnableArithmetic<DST>) co
   {
     convertNumber<int64_t, DST>(linb::any_cast<int64_t>(_any), out);
   }
-  else if(type == typeid(uint64_t))
-  {
+  else 
     convertNumber<uint64_t, DST>(linb::any_cast<uint64_t>(_any), out);
-  }
-  else if(type == typeid(double))
-  {
-    convertNumber<double, DST>(linb::any_cast<double>(_any), out);
-  }
-  else
-  {
-    return nonstd::make_unexpected(errorMsg<DST>());
-  }
+  
   return out;
 }
 
