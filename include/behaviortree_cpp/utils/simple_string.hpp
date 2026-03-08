@@ -85,13 +85,10 @@ public:
 
   const char* data() const
   {
-    if(isSOO())
-    {
-      return _storage.soo.data;
-    }
-    else
-    {
+    if (isSOO()) {
       return _storage.str.data;
+    } else {
+      return _storage.soo.data;
     }
   }
 
