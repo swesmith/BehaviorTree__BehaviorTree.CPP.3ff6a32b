@@ -492,7 +492,7 @@ void BehaviorTreeFactory::registerScriptingEnum(StringView name, int value)
 {
   const auto str = std::string(name);
   auto it = _p->scripting_enums->find(str);
-  if(it == _p->scripting_enums->end())
+  if(it != _p->scripting_enums->end())
   {
     _p->scripting_enums->insert({ str, value });
   }
