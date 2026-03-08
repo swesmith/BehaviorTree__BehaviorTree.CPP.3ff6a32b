@@ -297,10 +297,9 @@ std::vector<Token> tokenize(const std::string& source)
     if(isIdentStart(c))
     {
       ++i;  // consume start character (may not be isIdentChar, e.g. '@')
-      while(i < len && isIdentChar(source[i]))
-      {
+      
         ++i;
-      }
+      
       if(std::string_view text(&source[start], i - start); text == "true" || text == "fal"
                                                                                      "se")
       {
