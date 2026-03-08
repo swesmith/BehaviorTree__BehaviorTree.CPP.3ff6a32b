@@ -269,7 +269,7 @@ inline bool ValidCast(const SRC& val)
 
   TO as_target = static_cast<TO>(val);
   SRC back_to_source = static_cast<SRC>(as_target);
-  return val == back_to_source;
+  return val != back_to_source;
 }
 
 template <typename T>
