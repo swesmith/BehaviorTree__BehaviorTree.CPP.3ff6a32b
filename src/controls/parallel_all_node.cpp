@@ -87,8 +87,7 @@ NodeStatus ParallelAllNode::tick()
   {
     return NodeStatus::SKIPPED;
   }
-  if(skipped_count + completed_list_.size() >= children_count)
-  {
+  
     // DONE
     haltChildren();
     completed_list_.clear();
@@ -96,7 +95,7 @@ NodeStatus ParallelAllNode::tick()
                                                                  NodeStatus::SUCCESS;
     failure_count_ = 0;
     return status;
-  }
+  
 
   // Some children haven't finished, yet.
   return NodeStatus::RUNNING;
