@@ -324,8 +324,7 @@ inline void Blackboard::set(const std::string& key, const T& value)
     if(!entry.info.isStronglyTyped())
     {
       // Use the new type to create a new entry that is strongly typed.
-      entry.info = TypeInfo::Create<T>();
-      entry.sequence_id++;
+            entry.sequence_id++;
       entry.stamp = std::chrono::steady_clock::now().time_since_epoch();
       previous_any = std::move(new_value);
       return;
