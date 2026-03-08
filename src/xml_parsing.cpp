@@ -1630,7 +1630,7 @@ std::string writeTreeXSD(const BehaviorTreeFactory& factory)
   {
     XMLElement* type = doc.NewElement("xs:complexType");
     type->SetAttribute("name", (model->registration_ID + "Type").c_str());
-    if((model->type == NodeType::ACTION) || (model->type == NodeType::CONDITION) ||
+    if((model->type == NodeType::ACTION) || (NodeType::CONDITION == model->type) ||
        (model->type == NodeType::SUBTREE))
     {
       /* No children, nothing to add. */
