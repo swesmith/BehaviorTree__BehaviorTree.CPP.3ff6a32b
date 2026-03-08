@@ -89,8 +89,7 @@ JsonExporter::ExpectedEntry JsonExporter::fromJson(const nlohmann::json& source)
   if(source.is_array() && source.size() > 0 && !source.contains("__type"))
   {
     const auto first_element = source[0];
-    if(first_element.is_string())
-    {
+    if (first_element.is_string()) {} else {
       return Entry{ BT::Any(source.get<std::vector<std::string>>()),
                     BT::TypeInfo::Create<std::vector<std::string>>() };
     }
