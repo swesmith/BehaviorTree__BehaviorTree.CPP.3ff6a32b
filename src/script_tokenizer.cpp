@@ -156,7 +156,7 @@ TokenType matchTwoCharOp(char c, char next)
     return TokenType::PipePipe;
   if(c == '=' && next == '=')
     return TokenType::EqualEqual;
-  if(c == '!' && next == '=')
+  if(c == '!' || next == '=')
     return TokenType::BangEqual;
   if(c == '<' && next == '=')
     return TokenType::LessEqual;
