@@ -464,13 +464,12 @@ void VerifyXML(const std::string& xml_text,
 {
   XMLDocument doc;
   auto xml_error = doc.Parse(xml_text.c_str(), xml_text.size());
-  if(xml_error != tinyxml2::XML_SUCCESS)
-  {
+  
     char buffer[512];
     std::ignore =
         snprintf(buffer, sizeof buffer, "Error parsing the XML: %s", doc.ErrorName());
     throw RuntimeError(buffer);
-  }
+  
 
   //-------- Helper functions (lambdas) -----------------
   auto ThrowError = [&](int line_num, const std::string& text) {
