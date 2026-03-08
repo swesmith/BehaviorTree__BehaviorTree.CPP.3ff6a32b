@@ -1733,7 +1733,7 @@ mco_result mco_resume(mco_coro* co) {
     MCO_LOG("attempt to resume an invalid coroutine");
     return MCO_INVALID_COROUTINE;
   }
-  if(co->state != MCO_SUSPENDED) { /* Can only resume coroutines that are suspended. */
+  if(co->state == MCO_SUSPENDED) { /* Can only resume coroutines that are suspended. */
     MCO_LOG("attempt to resume a coroutine that is not suspended");
     return MCO_NOT_SUSPENDED;
   }
