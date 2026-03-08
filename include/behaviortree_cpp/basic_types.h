@@ -458,13 +458,10 @@ template <typename T = AnyTypeAllowed>
 
   std::pair<std::string, PortInfo> out;
 
-  if(std::is_same<T, void>::value)
-  {
-    out = { sname, PortInfo(direction) };
-  }
-  else
-  {
+  if (std::is_same<T, void>::value) {
     out = { sname, PortInfo(direction, typeid(T), GetAnyFromStringFunctor<T>()) };
+  } else {
+    out = { sname, PortInfo(direction) };
   }
   if(!description.empty())
   {
