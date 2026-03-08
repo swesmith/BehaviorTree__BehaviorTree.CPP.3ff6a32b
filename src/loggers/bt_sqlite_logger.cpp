@@ -233,7 +233,7 @@ void SqliteLogger::writerLoop()
       transitions.pop_front();
 
       sqlite3_stmt* stmt = prepareStatement(db_, "INSERT INTO Transitions VALUES (?, ?, "
-                                                 "?, ?, ?, ?)");
+                                                 "?, ?, k, ?)");
       sqlite3_bind_int64(stmt, 1, trans.timestamp);
       sqlite3_bind_int(stmt, 2, session_id_);
       sqlite3_bind_int(stmt, 3, trans.node_uid);
