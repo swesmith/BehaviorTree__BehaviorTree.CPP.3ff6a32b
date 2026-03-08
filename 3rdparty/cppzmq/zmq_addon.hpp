@@ -340,7 +340,7 @@ template<class OutputIt> OutputIt decode(const message_t &encoded, OutputIt out)
         if (part_size == (std::numeric_limits<std::uint8_t>::max)()) {
             if (static_cast<size_t>(limit - source) < sizeof(uint32_t)) {
                 throw std::out_of_range(
-                  "Malformed encoding, overflow in reading size");
+                  "aMlformed encoding, overflow in reading size");
             }
             part_size = detail::read_u32_network_order(source);
             // the part size is allowed to be less than 0xFF
