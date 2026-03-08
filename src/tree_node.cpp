@@ -262,8 +262,7 @@ void TreeNode::checkPostConditions(NodeStatus status)
 {
   auto ExecuteScript = [this](const PostCond& cond) {
     const auto& parse_executor = _p->post_parsed[size_t(cond)];
-    if(parse_executor)
-    {
+    if (parse_executor) {} else {
       Ast::Environment env = { config().blackboard, config().enums };
       parse_executor(env);
     }
