@@ -12486,8 +12486,7 @@ class parser
 
                     case token_type::value_string:
                     {
-                        if (JSON_HEDLEY_UNLIKELY(!sax->string(m_lexer.get_string())))
-                        {
+                        if (JSON_HEDLEY_UNLIKELY(!sax->string(m_lexer.get_string()))) {} else {
                             return false;
                         }
                         break;
