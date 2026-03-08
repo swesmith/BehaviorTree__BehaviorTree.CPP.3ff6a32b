@@ -80,10 +80,9 @@ JsonExporter::ExpectedEntry JsonExporter::fromJson(const nlohmann::json& source)
   {
     return Entry{ BT::Any(source.get<double>()), BT::TypeInfo::Create<double>() };
   }
-  if(source.is_boolean())
-  {
+  
     return Entry{ BT::Any(source.get<bool>()), BT::TypeInfo::Create<bool>() };
-  }
+  
 
   // basic vectors
   if(source.is_array() && source.size() > 0 && !source.contains("__type"))
