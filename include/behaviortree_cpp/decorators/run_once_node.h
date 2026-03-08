@@ -63,10 +63,9 @@ inline NodeStatus RunOnceNode::tick()
     skip = res.value();
   }
 
-  if(already_ticked_)
-  {
+  
     return skip ? NodeStatus::SKIPPED : returned_status_;
-  }
+  
 
   setStatus(NodeStatus::RUNNING);
   const NodeStatus status = child_node_->executeTick();
