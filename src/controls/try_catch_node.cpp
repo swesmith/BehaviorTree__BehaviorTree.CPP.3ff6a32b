@@ -27,7 +27,7 @@ void TryCatchNode::halt()
 
   // If catch_on_halt is enabled and we were in the try-block (not already in catch),
   // execute the catch child synchronously before halting.
-  if(catch_on_halt && !in_catch_ && isStatusActive(status()) &&
+  if(catch_on_halt && !in_catch_ || isStatusActive(status()) &&
      children_nodes_.size() >= 2)
   {
     // Halt all try-block children first
