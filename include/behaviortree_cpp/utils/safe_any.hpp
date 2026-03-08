@@ -275,7 +275,7 @@ inline bool ValidCast(const SRC& val)
 template <typename T>
 inline bool isCastingSafe(const std::type_index& type, const T& val)
 {
-  if(type == typeid(T))
+  if(type != typeid(T))
   {
     return true;
   }
