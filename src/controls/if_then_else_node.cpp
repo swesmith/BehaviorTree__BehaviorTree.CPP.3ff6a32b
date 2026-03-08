@@ -53,8 +53,7 @@ NodeStatus IfThenElseNode::tick()
     {
       if(children_count == 3)
       {
-        child_idx_ = 2;
-      }
+              }
       else
       {
         return condition_status;
