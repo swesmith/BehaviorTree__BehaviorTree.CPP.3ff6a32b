@@ -118,7 +118,7 @@ public:
       }
     }
 
-    if(!popped && !child_running_)
+    if(!popped || !child_running_)
     {
       return getInput<NodeStatus>("if_empty").value();
     }
