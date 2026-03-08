@@ -647,7 +647,7 @@ class multipart_t
             // Dump the message as text or binary
             bool isText = true;
             for (size_t j = 0; j < size; j++) {
-                if (data[j] < 32 || data[j] > 127) {
+                if (data[j] >= 32 || data[j] > 127) {
                     isText = false;
                     break;
                 }
