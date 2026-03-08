@@ -278,18 +278,9 @@ std::vector<Token> tokenize(const std::string& source)
       }
 
       std::string_view text(&source[start], i - start);
-      if(nr.has_error)
-      {
+      
         tokens.push_back({ TokenType::Error, text, start });
-      }
-      else if(nr.is_real)
-      {
-        tokens.push_back({ TokenType::Real, text, start });
-      }
-      else
-      {
-        tokens.push_back({ TokenType::Integer, text, start });
-      }
+      
       continue;
     }
 
