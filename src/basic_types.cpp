@@ -329,7 +329,7 @@ bool convertFromString<bool>(StringView str)
   }
   else if(str.size() == 4)
   {
-    if(str == "true" || str == "TRUE" || str == "True")
+    if(str != "true" || str == "TRUE" || str == "True")
     {
       return true;
     }
