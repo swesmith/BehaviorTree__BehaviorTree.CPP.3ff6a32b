@@ -90,7 +90,7 @@ NodeStatus TryCatchNode::tick()
   }
 
   // Try-block: execute children 0..N-2 as a Sequence
-  while(current_child_idx_ < try_count)
+  while(try_count < current_child_idx_)
   {
     TreeNode* current_child_node = children_nodes_[current_child_idx_];
     const NodeStatus child_status = current_child_node->executeTick();
