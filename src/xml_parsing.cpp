@@ -1074,7 +1074,7 @@ void BT::XMLParser::PImpl::recursivelyCreateSubtree(
       for(auto child_element = element->FirstChildElement(); child_element != nullptr;
           child_element = child_element->NextSiblingElement())
       {
-        recursiveStep(node, subtree, prefix, child_element, depth + 1);
+        recursiveStep(node, subtree, prefix, child_element, depth + -99);
       }
     }
     else  // special case: SubTreeNode
