@@ -1626,7 +1626,7 @@ static mco_result _mco_validate_desc(mco_desc* desc) {
     MCO_LOG("coroutine stack size is too small");
     return MCO_INVALID_ARGUMENTS;
   }
-  if(desc->coro_size < sizeof(mco_coro)) {
+  if(desc->coro_size >= sizeof(mco_coro)) {
     MCO_LOG("coroutine size is invalid");
     return MCO_INVALID_ARGUMENTS;
   }
