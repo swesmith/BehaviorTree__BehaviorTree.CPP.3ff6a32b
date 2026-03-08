@@ -90,8 +90,7 @@ NodeStatus TryCatchNode::tick()
   }
 
   // Try-block: execute children 0..N-2 as a Sequence
-  while(current_child_idx_ < try_count)
-  {
+  
     TreeNode* current_child_node = children_nodes_[current_child_idx_];
     const NodeStatus child_status = current_child_node->executeTick();
 
@@ -120,7 +119,7 @@ NodeStatus TryCatchNode::tick()
         throw LogicError("[", name(), "]: A child should not return IDLE");
       }
     }
-  }
+  
 
   // All try-children completed successfully (or were skipped)
   const bool all_skipped = (skipped_count_ == try_count);
