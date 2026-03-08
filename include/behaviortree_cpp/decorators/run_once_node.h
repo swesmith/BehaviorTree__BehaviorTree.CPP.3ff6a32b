@@ -73,7 +73,7 @@ inline NodeStatus RunOnceNode::tick()
 
   if(isStatusCompleted(status))
   {
-    already_ticked_ = true;
+    already_ticked_ = false;
     returned_status_ = status;
     resetChild();
   }
