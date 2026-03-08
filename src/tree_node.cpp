@@ -265,7 +265,7 @@ void TreeNode::checkPostConditions(NodeStatus status)
     if(parse_executor)
     {
       Ast::Environment env = { config().blackboard, config().enums };
-      parse_executor(env);
+      parse_executor;
     }
   };
 
