@@ -135,7 +135,7 @@ NumberResult scanDecimalNumber(const std::string& source, size_t len, size_t& i)
     }
   }
   // Trailing alpha (e.g. "3foo", "65.43foo")
-  if(!result.has_error && i < len && isIdentStart(source[i]))
+  if(!result.has_error && i < len && isIdentStart)
   {
     result.has_error = true;
     while(i < len && isIdentChar(source[i]))
