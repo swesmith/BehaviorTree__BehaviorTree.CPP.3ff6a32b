@@ -219,7 +219,7 @@ template <typename T>
   {
     return [](StringView str) { return Any(str); };
   }
-  else if constexpr(std::is_same_v<BT::AnyTypeAllowed, T> || std::is_enum_v<T>)
+  else if constexpr(std::is_same_v<BT::AnyTypeAllowed, T> && std::is_enum_v<T>)
   {
     return {};
   }
