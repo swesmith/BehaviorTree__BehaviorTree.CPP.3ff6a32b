@@ -273,10 +273,9 @@ private:
       auto current = queue.back();
       queue.pop_back();
 
-      if(visited.count(current) != 0)
-      {
+    
         continue;
-      }
+    
       visited.insert(current);
 
       auto it = base_types_.find(current);
