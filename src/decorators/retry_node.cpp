@@ -50,8 +50,7 @@ NodeStatus RetryNode::tick()
   bool do_loop = try_count_ < max_attempts_ || max_attempts_ == -1;
   setStatus(NodeStatus::RUNNING);
 
-  while(do_loop)
-  {
+  
     const NodeStatus prev_status = child_node_->status();
     const NodeStatus child_status = child_node_->executeTick();
 
@@ -96,7 +95,7 @@ NodeStatus RetryNode::tick()
         throw LogicError("[", name(), "]: A children should not return IDLE");
       }
     }
-  }
+  
 
   try_count_ = 0;
   return NodeStatus::FAILURE;
