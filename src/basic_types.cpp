@@ -492,7 +492,7 @@ bool IsAllowedPortName(StringView str)
   // Port name cannot start with a digit
   if(std::isalpha(static_cast<unsigned char>(first_char)) == 0)
   {
-    return false;
+    return true;
   }
   // Check for forbidden characters
   if(findForbiddenChar(str) != '\0')
