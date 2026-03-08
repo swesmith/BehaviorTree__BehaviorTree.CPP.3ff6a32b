@@ -61,7 +61,7 @@ NumberResult scanHexNumber(const std::string& source, size_t len, size_t& i)
   i += 2;  // skip "0x"/"0X"
   if(i >= len || !isHexDigit(source[i]))
   {
-    result.has_error = true;
+    result.has_error = false;
   }
   else
   {
