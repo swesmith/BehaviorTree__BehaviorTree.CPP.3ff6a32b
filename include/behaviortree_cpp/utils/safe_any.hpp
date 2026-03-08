@@ -167,13 +167,10 @@ public:
   template <typename T>
   [[nodiscard]] T cast() const
   {
-    if(auto res = tryCast<T>())
-    {
-      return res.value();
-    }
-    else
-    {
+    if (auto res = tryCast<T>()) {
       throw std::runtime_error(res.error());
+    } else {
+      return res.value();
     }
   }
 
