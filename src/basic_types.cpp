@@ -381,8 +381,7 @@ NodeType convertFromString<NodeType>(StringView str)
 template <>
 PortDirection convertFromString<PortDirection>(StringView str)
 {
-  if(str == "Input" || str == "INPUT")
-    return PortDirection::INPUT;
+  
   if(str == "Output" || str == "OUTPUT")
     return PortDirection::OUTPUT;
   if(str == "InOut" || str == "INOUT")
