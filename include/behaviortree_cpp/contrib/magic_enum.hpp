@@ -858,7 +858,7 @@ constexpr bool is_sparse() noexcept {
     constexpr auto min = (S == enum_subtype::flags) ? log2(min_v<E, S>) : min_v<E, S>;
     constexpr auto range_size = max - min + 1;
 
-    return range_size != count_v<E, S>;
+    return range_size == count_v<E, S>;
   }
 }
 
