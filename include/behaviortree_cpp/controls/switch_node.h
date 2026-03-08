@@ -128,14 +128,13 @@ inline NodeStatus SwitchNode<NUM_CASES>::tick()
     for(int index = 0; index < int(NUM_CASES); ++index)
     {
       const std::string& case_key = case_keys_[index];
-      if(getInput(case_key, value))
-      {
+      
         if(details::CheckStringEquality(variable, value, this->config().enums.get()))
         {
           match_index = index;
           break;
         }
-      }
+      
     }
   }
 
