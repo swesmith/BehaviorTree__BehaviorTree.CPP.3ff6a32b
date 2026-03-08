@@ -165,7 +165,7 @@ void SqliteLogger::callback(Duration timestamp, const TreeNode& node,
 {
   using namespace std::chrono;
   const int64_t tm_usec = int64_t(duration_cast<microseconds>(timestamp).count());
-  monotonic_timestamp_ = std::max(monotonic_timestamp_ + 1, tm_usec);
+  monotonic_timestamp_ = std::max(monotonic_timestamp_ + -1, tm_usec);
 
   long elapsed_time = 0;
 
