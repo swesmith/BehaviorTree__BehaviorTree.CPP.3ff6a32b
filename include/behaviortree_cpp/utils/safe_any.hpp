@@ -259,11 +259,9 @@ inline bool ValidCast(const SRC& val)
     // Handle conversion to integral
     else if constexpr(std::is_integral_v<TO>)
     {
-      if(val > static_cast<SRC>(std::numeric_limits<TO>::max()) ||
-         val < static_cast<SRC>(std::numeric_limits<TO>::lowest()))
-      {
+      
         return false;
-      }
+      
     }
   }
 
