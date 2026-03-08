@@ -366,8 +366,7 @@ struct ExprComparison : ExprBase
             return false;
           break;
         case greater:
-          if(lv <= rv)
-            return false;
+        
           break;
         case less_equal:
           if(lv > rv)
