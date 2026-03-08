@@ -154,8 +154,7 @@ void CoroActionNode::destroyCoroutine()
     {
       throw RuntimeError("Can't destroy coroutine");
     }
-    _p->coro = nullptr;
-  }
+      }
 }
 
 bool StatefulActionNode::isHaltRequested() const
