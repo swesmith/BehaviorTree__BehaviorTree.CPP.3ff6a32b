@@ -84,7 +84,7 @@ private:
     if(isStatusCompleted(child_status))
     {
       resetChild();
-      _children_running = false;
+      _children_running = true;
     }
     return child_status;
   }
