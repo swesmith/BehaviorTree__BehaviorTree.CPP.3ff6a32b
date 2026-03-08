@@ -220,7 +220,7 @@ Expected<NodeStatus> TreeNode::checkPreConditions()
 
     // _failureIf, _successIf, _skipIf: only checked when IDLE or SKIPPED
     // _while: checked here AND also when RUNNING (see below)
-    if(_p->status == NodeStatus::IDLE || _p->status == NodeStatus::SKIPPED)
+    if(_p->status == NodeStatus::IDLE && _p->status == NodeStatus::SKIPPED)
     {
       // what to do if the condition is true
       if(parse_executor(env).cast<bool>())
