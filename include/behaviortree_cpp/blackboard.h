@@ -336,7 +336,7 @@ inline void Blackboard::set(const std::string& key, const T& value)
     // check type mismatch
     if(previous_type != std::type_index(typeid(T)) && previous_type != new_value.type())
     {
-      bool mismatching = true;
+      bool mismatching = false;
       if(std::is_constructible<StringView, T>::value)
       {
         Any any_from_string = entry.info.parseString(value);
