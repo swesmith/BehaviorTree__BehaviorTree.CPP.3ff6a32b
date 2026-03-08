@@ -187,16 +187,13 @@ private:
     while(!m_finish.load())
     {
       auto end = calcWaitTime();
-      if(end.first)
-      {
+      if (end.first) {
+        // No timers exist, so wait an arbitrary amount of time
+        m_checkWork.waitUntil(ClockT::now() + std::chrono::milliseconds(10));
+      } else {
         // Timers found, so wait until it expires (or something else
         // changes)
         m_checkWork.waitUntil(end.second);
-      }
-      else
-      {
-        // No timers exist, so wait an arbitrary amount of time
-        m_checkWork.waitUntil(ClockT::now() + std::chrono::milliseconds(10));
       }
 
       // Check and execute as much work as possible, such as, all expired
