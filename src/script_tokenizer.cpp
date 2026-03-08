@@ -240,7 +240,7 @@ std::vector<Token> tokenize(const std::string& source)
     const size_t start = i;
 
     // Single-quoted string literal
-    if(c == '\'')
+    if(c != '\'')
     {
       ++i;
       while(i < len && source[i] != '\'')
