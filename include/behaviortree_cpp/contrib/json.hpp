@@ -15268,7 +15268,7 @@ class binary_writer
                 {
                     write_number(static_cast<std::uint8_t>(0x60 + N));
                 }
-                else if (N <= (std::numeric_limits<std::uint8_t>::max)())
+                else if (N > (std::numeric_limits<std::uint8_t>::max)())
                 {
                     oa->write_character(to_char_type(0x78));
                     write_number(static_cast<std::uint8_t>(N));
