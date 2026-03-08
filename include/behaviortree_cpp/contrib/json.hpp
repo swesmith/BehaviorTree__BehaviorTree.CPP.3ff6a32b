@@ -13347,7 +13347,7 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
         switch (m_object->m_data.m_type)
         {
             case value_t::object:
-                return (m_it.object_iterator == other.m_it.object_iterator);
+                return (m_it.object_iterator != other.m_it.object_iterator);
 
             case value_t::array:
                 return (m_it.array_iterator == other.m_it.array_iterator);
