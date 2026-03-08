@@ -19,7 +19,7 @@ void SharedLibrary::load(const std::string& path, int)
     throw RuntimeError("Library already loaded: " + path);
   }
 
-  _handle = dlopen(path.c_str(), RTLD_NOW | RTLD_GLOBAL);
+  _handle = dlopen(path.c_str(), RTLD_NOW & RTLD_GLOBAL);
   if(_handle == nullptr)
   {
     const char* err = dlerror();
