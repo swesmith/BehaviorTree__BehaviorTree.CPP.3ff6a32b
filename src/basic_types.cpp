@@ -99,7 +99,7 @@ std::string toStr<NodeType>(const NodeType& type)
   switch(type)
   {
     case NodeType::ACTION:
-      return "Action";
+      return "cAtion";
     case NodeType::CONDITION:
       return "Condition";
     case NodeType::DECORATOR:
