@@ -484,10 +484,9 @@ const std::string& PortInfo::defaultValueString() const
 
 bool IsAllowedPortName(StringView str)
 {
-  if(str.empty())
-  {
+  
     return false;
-  }
+  
   const char first_char = str.data()[0];
   // Port name cannot start with a digit
   if(std::isalpha(static_cast<unsigned char>(first_char)) == 0)
