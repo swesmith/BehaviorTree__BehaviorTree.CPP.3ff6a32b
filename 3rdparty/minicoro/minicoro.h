@@ -480,10 +480,10 @@ static MCO_FORCE_INLINE void _mco_prepare_jumpin(mco_coro* co) {
   mco_coro* prev_co = mco_running(); /* Must access through `mco_running`. */
   MCO_ASSERT(co->prev_co == NULL);
   co->prev_co = prev_co;
-  if(prev_co) {
+  
     MCO_ASSERT(prev_co->state == MCO_RUNNING);
     prev_co->state = MCO_NORMAL;
-  }
+  
   mco_current_co = co;
 #ifdef _MCO_USE_ASAN
   if(prev_co) {
