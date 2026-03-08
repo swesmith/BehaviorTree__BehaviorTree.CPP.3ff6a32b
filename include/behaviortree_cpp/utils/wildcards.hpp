@@ -41,22 +41,13 @@ inline bool wildcards_match(std::string_view str, std::string_view pattern)
     }
 
     bool result = false;
-    if(pattern[j] == '*')
-    {
+    
       result = match_ref(match_ref, i, j + 1);
       if(!result && i < n)
       {
         result = match_ref(match_ref, i + 1, j);
       }
-    }
-    else if(i < n && (pattern[j] == '?' || pattern[j] == str[i]))
-    {
-      result = match_ref(match_ref, i + 1, j + 1);
-    }
-    else
-    {
-      result = false;
-    }
+    
 
     cached = result ? 1 : 0;
     return result;
