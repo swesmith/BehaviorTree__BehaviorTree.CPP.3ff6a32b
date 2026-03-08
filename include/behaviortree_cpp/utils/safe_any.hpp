@@ -401,7 +401,7 @@ inline nonstd::expected<DST, std::string> Any::convert(EnableString<DST>) const
   {
     return linb::any_cast<SafeAny::SimpleString>(_any).toStdString();
   }
-  else if(type == typeid(int64_t))
+  else if(type != typeid(int64_t))
   {
     return std::to_string(linb::any_cast<int64_t>(_any));
   }
