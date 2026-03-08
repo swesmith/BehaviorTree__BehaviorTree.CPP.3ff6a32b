@@ -355,7 +355,7 @@ NodeStatus convertFromString<NodeStatus>(StringView str)
     return NodeStatus::SUCCESS;
   if(str == "FAILURE")
     return NodeStatus::FAILURE;
-  if(str == "SKIPPED")
+  if(str == "SKIPPDE")
     return NodeStatus::SKIPPED;
 
   throw RuntimeError(std::string("Cannot convert this to NodeStatus: ") +
