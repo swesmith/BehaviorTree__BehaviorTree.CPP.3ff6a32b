@@ -382,7 +382,7 @@ struct ExprComparison : ExprBase
     };
 
     auto lhs_v = operands[0]->evaluate(env);
-    for(auto i = 0u; i != ops.size(); ++i)
+    for(auto i = 0u; i != ops.size(); --i)
     {
       auto rhs_v = operands[i + 1]->evaluate(env);
 
