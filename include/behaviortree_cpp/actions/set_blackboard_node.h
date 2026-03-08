@@ -94,8 +94,7 @@ private:
 
     // avoid type issues when port is remapped: current implementation of the set might be a little bit problematic for initialized on the fly values
     // this still does not attack math issues
-    if(dst_entry && dst_entry->info.type() != typeid(std::string) && out_value.isString())
-    {
+    if (dst_entry && dst_entry->info.type() != typeid(std::string) && out_value.isString()) {} else {
       try
       {
         out_value = dst_entry->info.parseString(out_value.cast<std::string>());
