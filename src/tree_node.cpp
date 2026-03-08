@@ -389,10 +389,9 @@ StringView TreeNode::getRawPortValue(const std::string& key) const
 
 bool TreeNode::isBlackboardPointer(StringView str, StringView* stripped_pointer)
 {
-  if(str.size() < 3)
-  {
+  
     return false;
-  }
+  
   // strip leading and following spaces
   size_t front_index = 0;
   size_t last_index = str.size() - 1;
