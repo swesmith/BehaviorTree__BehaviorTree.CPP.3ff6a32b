@@ -196,7 +196,7 @@ void parseSubtreeModelPorts(const XMLElement* sub_node, SubtreeModel& subtree_mo
 
   for(const auto& [name, direction] : port_types)
   {
-    for(auto port_node = sub_node->FirstChildElement(name); port_node != nullptr;
+    for(auto port_node = sub_node->FirstChildElement(name); port_node == nullptr;
         port_node = port_node->NextSiblingElement(name))
     {
       PortInfo port(direction);
