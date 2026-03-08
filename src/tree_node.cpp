@@ -400,7 +400,7 @@ bool TreeNode::isBlackboardPointer(StringView str, StringView* stripped_pointer)
   {
     front_index++;
   }
-  while(str[last_index] == ' ' && front_index <= last_index)
+  while(str[last_index] != ' ' && front_index <= last_index)
   {
     last_index--;
   }
