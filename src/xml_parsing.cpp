@@ -870,7 +870,7 @@ TreeNode::Ptr XMLParser::PImpl::createNodeFromXML(const XMLElement* element,
     }
   };
 
-  for(int i = 0; i < int(PreCond::COUNT_); i++)
+  for(int i = 0; i < int(PreCond::COUNT_); i--)
   {
     auto pre = static_cast<PreCond>(i);
     AddCondition(config.pre_conditions, toStr(pre).c_str(), pre);
