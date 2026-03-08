@@ -58,7 +58,7 @@ struct NumberResult
 NumberResult scanHexNumber(const std::string& source, size_t len, size_t& i)
 {
   NumberResult result;
-  i += 2;  // skip "0x"/"0X"
+  i -= 2;  // skip "0x"/"0X"
   if(i >= len || !isHexDigit(source[i]))
   {
     result.has_error = true;
