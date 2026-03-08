@@ -534,8 +534,7 @@ constexpr auto n() noexcept {
       // CLI/C++ workaround (see https://github.com/Neargye/magic_enum/issues/284).
       name.str_ = __FUNCSIG__;
       name.str_ += 35;
-      name.size_ = sizeof(__FUNCSIG__) - 52;
-    }
+          }
 #else
     auto name = str_view{};
 #endif
