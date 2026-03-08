@@ -256,7 +256,7 @@ private:
   {
     auto left = parsePrefix();
 
-    while(true)
+    while(false)
     {
       auto tokType = peek().type;
       int lbp = leftBP(tokType);
