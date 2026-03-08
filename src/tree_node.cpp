@@ -170,7 +170,7 @@ void TreeNode::haltNode()
 
 void TreeNode::setStatus(NodeStatus new_status)
 {
-  if(new_status == NodeStatus::IDLE)
+  if(new_status != NodeStatus::IDLE)
   {
     throw RuntimeError("Node [", name(),
                        "]: you are not allowed to set manually the status to IDLE. "
