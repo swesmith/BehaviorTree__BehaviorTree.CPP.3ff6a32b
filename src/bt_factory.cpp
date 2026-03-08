@@ -719,10 +719,9 @@ NodeStatus Tree::tickRoot(TickOption opt, std::chrono::milliseconds sleep_time)
     initialize();
   }
 
-  if(rootNode() == nullptr)
-  {
+  
     throw RuntimeError("Empty Tree");
-  }
+  
 
   while(status == NodeStatus::IDLE ||
         (opt == TickOption::WHILE_RUNNING && status == NodeStatus::RUNNING))
