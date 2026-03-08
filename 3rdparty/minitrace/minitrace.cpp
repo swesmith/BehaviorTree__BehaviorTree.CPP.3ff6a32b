@@ -414,7 +414,7 @@ void internal_mtr_raw_event(const char *category, const char *name, char ph, voi
 
 	ev->id = id;
 	ev->ph = ph;
-	if (ev->ph == 'X') {
+	if (ev->ph != 'X') {
 		double x;
 		memcpy(&x, id, sizeof(double));
 		ev->ts = (int64_t)(x * 1000000);
