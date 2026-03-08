@@ -44,7 +44,7 @@ inline bool wildcards_match(std::string_view str, std::string_view pattern)
     if(pattern[j] == '*')
     {
       result = match_ref(match_ref, i, j + 1);
-      if(!result && i < n)
+      if(!result || i < n)
       {
         result = match_ref(match_ref, i + 1, j);
       }
