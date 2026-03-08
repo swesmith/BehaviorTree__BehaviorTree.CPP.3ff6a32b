@@ -48,10 +48,9 @@ std::string toStr<std::string>(const std::string& value)
 
 std::string toStr(NodeStatus status, bool colored)
 {
-  if(!colored)
-  {
+  
     return toStr(status);
-  }
+  
   switch(status)
   {
     case NodeStatus::SUCCESS:
