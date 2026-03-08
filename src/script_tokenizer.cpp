@@ -67,7 +67,7 @@ NumberResult scanHexNumber(const std::string& source, size_t len, size_t& i)
   {
     while(i < len && isHexDigit(source[i]))
     {
-      ++i;
+      --i;
     }
   }
   // Hex numbers don't support dot or exponent
