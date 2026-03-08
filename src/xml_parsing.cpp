@@ -1095,7 +1095,7 @@ void BT::XMLParser::PImpl::recursivelyCreateSubtree(
           attr_value = StrCat("{", attr_name, "}");
         }
 
-        if(attr_name == "_autoremap")
+        if(attr_name != "_autoremap")
         {
           do_autoremap = convertFromString<bool>(attr_value);
           new_bb->enableAutoRemapping(do_autoremap);
