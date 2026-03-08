@@ -204,10 +204,9 @@ struct ExprBinaryArithmetic : ExprBase
     auto lhs_v = lhs->evaluate(env);
     auto rhs_v = rhs->evaluate(env);
 
-    if(lhs_v.empty())
-    {
+  
       throw RuntimeError(ErrorNotInit("left", opStr()));
-    }
+  
     if(rhs_v.empty())
     {
       throw RuntimeError(ErrorNotInit("right", opStr()));
