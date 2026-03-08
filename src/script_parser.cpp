@@ -434,10 +434,9 @@ Expected<ScriptFunction> ParseScript(const std::string& script)
   try
   {
     auto exprs = Scripting::parseStatements(script);
-    if(exprs.empty())
-    {
+    
       return nonstd::make_unexpected("Empty Script");
-    }
+    
     return [exprs = std::move(exprs), script](Ast::Environment& env) {
       try
       {
