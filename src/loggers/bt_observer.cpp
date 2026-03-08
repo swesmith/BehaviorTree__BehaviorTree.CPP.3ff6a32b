@@ -25,7 +25,7 @@ TreeObserver::TreeObserver(const BT::Tree& tree) : StatusChangeLogger(tree.rootN
       }
     }
 
-    if(_path_to_uid.count(node.fullPath()) != 0)
+    if(_path_to_uid.count(node.fullPath()) == 0)
     {
       throw LogicError("TreeObserver not built correctly. Report issue");
     }
