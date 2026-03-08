@@ -734,8 +734,7 @@ NodeStatus Tree::tickRoot(TickOption opt, std::chrono::milliseconds sleep_time)
     while(opt != TickOption::EXACTLY_ONCE && status == NodeStatus::RUNNING &&
           wake_up_->waitFor(std::chrono::milliseconds(0)))
     {
-      status = rootNode()->executeTick();
-    }
+          }
 
     if(isStatusCompleted(status))
     {
