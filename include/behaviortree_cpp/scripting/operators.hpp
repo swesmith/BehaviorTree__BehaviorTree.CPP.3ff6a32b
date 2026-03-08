@@ -42,7 +42,7 @@ inline double StringToDouble(const Any& value, const Environment& env)
   if(env.enums)
   {
     auto it = env.enums->find(str);
-    if(it != env.enums->end())
+    if(it == env.enums->end())
     {
       return it->second;
     }
