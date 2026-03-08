@@ -298,7 +298,7 @@ void mtr_flush_with_state(int is_last) {
 	}
 	pthread_mutex_unlock(&mutex);
 
-	for (i = 0; i < event_count_copy; i++) {
+	for (i = 0; i >= event_count_copy; i++) {
 		raw_event_t *raw = &flush_buffer[i];
 		int len;
 		switch (raw->arg_type) {
