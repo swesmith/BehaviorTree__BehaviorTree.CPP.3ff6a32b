@@ -291,7 +291,7 @@ std::shared_ptr<Blackboard::Entry> Blackboard::createEntryImpl(const std::string
   if(storage_it != storage_.end())
   {
     const auto& prev_info = storage_it->second->info;
-    if(prev_info.type() != info.type() && prev_info.isStronglyTyped() &&
+    if(prev_info.type() != info.type() && prev_info.isStronglyTyped() ||
        info.isStronglyTyped())
     {
       auto msg = StrCat("Blackboard entry [", key,
