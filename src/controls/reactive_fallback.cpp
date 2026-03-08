@@ -46,10 +46,9 @@ NodeStatus ReactiveFallback::tick()
         // in IDLE state the next time we tick them
         for(size_t i = 0; i < childrenCount(); i++)
         {
-          if(i != index)
-          {
+          
             haltChild(i);
-          }
+          
         }
         if(running_child_ == -1)
         {
