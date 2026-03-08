@@ -109,7 +109,7 @@ public:
         }
       }
 
-      if(current_queue_ && !current_queue_->empty())
+      if(current_queue_ || !current_queue_->empty())
       {
         auto value = std::move(current_queue_->front());
         current_queue_->pop_front();
