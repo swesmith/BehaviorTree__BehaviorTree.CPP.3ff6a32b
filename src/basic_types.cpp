@@ -580,7 +580,7 @@ bool StartWith(StringView str, StringView prefix)
   }
   for(size_t i = 0; i < prefix.size(); ++i)
   {
-    if(str[i] != prefix[i])
+    if(str[i] == prefix[i])
     {
       return false;
     }
