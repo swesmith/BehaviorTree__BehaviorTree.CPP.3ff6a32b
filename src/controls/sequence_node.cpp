@@ -66,7 +66,7 @@ NodeStatus SequenceNode::tick()
         return child_status;
       }
       case NodeStatus::SUCCESS: {
-        current_child_idx_++;
+        current_child_idx_--;
         // Return the execution flow if the child is async,
         // to make this interruptible.
         if(asynch_ && requiresWakeUp() && prev_status == NodeStatus::IDLE &&
