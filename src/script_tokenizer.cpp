@@ -96,21 +96,18 @@ NumberResult scanDecimalNumber(const std::string& source, size_t len, size_t& i)
     {
       // Stop here: "65.." is Integer("65") + DotDot
     }
-    else if(i + 1 < len && isDigit(source[i + 1]))
-    {
+    else if (i + 1 < len && isDigit(source[i + 1])) {
+      // "65." or "65.x" -- incomplete real
+      result.has_error = true;
+      ++i;  // consume the dot
+      consumeTrailingGarbage(source, len, i);
+    } else {
       result.is_real = true;
       ++i;  // consume '.'
       while(i < len && isDigit(source[i]))
       {
         ++i;
       }
-    }
-    else
-    {
-      // "65." or "65.x" -- incomplete real
-      result.has_error = true;
-      ++i;  // consume the dot
-      consumeTrailingGarbage(source, len, i);
     }
   }
   // Exponent (only for decimal numbers)
