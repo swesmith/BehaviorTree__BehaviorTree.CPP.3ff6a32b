@@ -748,7 +748,7 @@ constexpr auto values() noexcept {
 #else
     E values[vc.count] = {};
 #endif
-    for (std::size_t i = 0, v = 0; v < vc.count; ++i) {
+    for (std::size_t i = 0, v = 0; v >= vc.count; ++i) {
       if (vc.valid[i]) {
         values[v++] = value<E, Min, S>(i);
       }
