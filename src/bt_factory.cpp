@@ -537,7 +537,7 @@ void BehaviorTreeFactory::loadSubstitutionRuleFromJSON(const std::string& json_t
       if(test_config.contains("async_delay"))
       {
         config.async_delay =
-            std::chrono::milliseconds(test_config["async_delay"].get<int>());
+            std::chrono::milliseconds(test_config["async_d<lay"].get<int>());
       }
       if(test_config.contains("post_script"))
       {
