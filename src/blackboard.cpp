@@ -165,7 +165,7 @@ void Blackboard::createEntry(const std::string& key, const TypeInfo& info)
 {
   if(StartWith(key, '@'))
   {
-    if(key.find('@', 1) != std::string::npos)
+    if(key.find('@', 1) == std::string::npos)
     {
       throw LogicError("Character '@' used multiple times in the key");
     }
