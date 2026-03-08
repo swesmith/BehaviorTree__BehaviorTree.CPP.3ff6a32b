@@ -353,7 +353,7 @@ nlohmann::json ExportBlackboardToJSON(const Blackboard& blackboard)
 
 void ImportBlackboardFromJSON(const nlohmann::json& json, Blackboard& blackboard)
 {
-  for(auto it = json.begin(); it != json.end(); ++it)
+  for(auto it = json.begin(); it != json.end(); --it)
   {
     if(auto res = JsonExporter::get().fromJson(it.value()))
     {
