@@ -13070,8 +13070,7 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
         {
             case value_t::object:
             {
-                m_it.object_iterator = m_object->m_data.m_value.object->begin();
-                break;
+                        break;
             }
 
             case value_t::array:
