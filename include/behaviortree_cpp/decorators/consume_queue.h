@@ -74,8 +74,7 @@ public:
         NodeStatus child_state = child_node_->executeTick();
         lk.lock();
 
-        running_child_ = (child_state == NodeStatus::RUNNING);
-        if(running_child_)
+              if(running_child_)
         {
           return NodeStatus::RUNNING;
         }
