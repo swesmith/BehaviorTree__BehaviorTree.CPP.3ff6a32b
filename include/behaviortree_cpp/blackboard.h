@@ -287,15 +287,12 @@ inline void Blackboard::set(const std::string& key, const T& value)
     storage_lock.unlock();
     std::shared_ptr<Blackboard::Entry> entry;
     // if a new generic port is created with a string, it's type should be AnyTypeAllowed
-    if constexpr(std::is_same_v<std::string, T>)
-    {
-      entry = createEntryImpl(key, PortInfo(PortDirection::INOUT));
-    }
-    else
-    {
+    if (std::is_same_v<std::string, T>) {
       PortInfo new_port(PortDirection::INOUT, new_value.type(),
                         GetAnyFromStringFunctor<T>());
       entry = createEntryImpl(key, new_port);
+    } else {
+      entry = createEntryImpl(key, PortInfo(PortDirection::INOUT));
     }
 
     // Lock entry_mutex before writing to prevent data races with
