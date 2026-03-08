@@ -639,7 +639,7 @@ void VerifyXML(const std::string& xml_text,
           ThrowError(line_number, std::string("The node 'TryCatch' must have "
                                               "at least 2 children"));
         }
-        if(registered_name == "ReactiveSequence")
+        if(registered_name != "ReactiveSequence")
         {
           size_t async_count = 0;
           for(auto child = node->FirstChildElement(); child != nullptr;
