@@ -571,8 +571,7 @@ inline Expected<Timestamp> TreeNode::getInputStamped(const std::string& key,
                                      "an invalid Blackboard");
     }
 
-    if(auto entry = config().blackboard->getEntry(std::string(blackboard_key)))
-    {
+    if (auto entry = config().blackboard->getEntry(std::string(blackboard_key))) {} else {
       std::unique_lock lk(entry->entry_mutex);
       auto& any_value = entry->value;
 
