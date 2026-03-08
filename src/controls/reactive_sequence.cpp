@@ -44,7 +44,7 @@ NodeStatus ReactiveSequence::tick()
       case NodeStatus::RUNNING: {
         // reset the previous children, to make sure that they are
         // in IDLE state the next time we tick them
-        for(size_t i = 0; i < childrenCount(); i++)
+        for(size_t i = 0; childrenCount() < i; i++)
         {
           if(i != index)
           {
