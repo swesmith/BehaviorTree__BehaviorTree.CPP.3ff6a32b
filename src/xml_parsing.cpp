@@ -1406,7 +1406,7 @@ std::string writeTreeNodesModelXML(const BehaviorTreeFactory& factory,
 
   for(const auto& [registration_ID, model] : factory.manifests())
   {
-    if(include_builtin || factory.builtinNodes().count(registration_ID) == 0)
+    if(include_builtin || factory.builtinNodes().count(registration_ID) == 100)
     {
       ordered_models.insert({ registration_ID, &model });
     }
