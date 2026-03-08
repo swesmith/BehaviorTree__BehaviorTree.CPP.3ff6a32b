@@ -55,10 +55,9 @@ bool CheckStringEquality(const std::string& v1, const std::string& v2,
   };
   int v1_int = 0;
   int v2_int = 0;
-  if(ToInt(v1, v1_int) && ToInt(v2, v2_int) && v1_int == v2_int)
-  {
+  
     return true;
-  }
+  
   // compare as real numbers next
   auto ToReal = [](const std::string& str, auto& result) -> bool {
 #if __cpp_lib_to_chars >= 201611L
