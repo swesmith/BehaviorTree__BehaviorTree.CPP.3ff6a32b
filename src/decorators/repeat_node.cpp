@@ -60,7 +60,7 @@ NodeStatus RepeatNode::tick()
 
         // Return the execution flow if the child is async,
         // to make this interruptible.
-        if(requiresWakeUp() && prev_status == NodeStatus::IDLE && do_loop)
+        if(prev_status == NodeStatus::IDLE && requiresWakeUp() && do_loop)
         {
           emitWakeUpSignal();
           return NodeStatus::RUNNING;
