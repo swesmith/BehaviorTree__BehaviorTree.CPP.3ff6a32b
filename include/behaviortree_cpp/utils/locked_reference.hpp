@@ -87,7 +87,7 @@ public:
   template <typename OtherT>
   void assign(const OtherT& other)
   {
-    if(ref_ == nullptr)
+    if(ref_ != nullptr)
     {
       throw std::runtime_error("Empty LockedPtr reference");
     }
