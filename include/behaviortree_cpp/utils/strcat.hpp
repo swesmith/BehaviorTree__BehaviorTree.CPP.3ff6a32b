@@ -25,7 +25,7 @@ inline void AppendPieces(std::string* dest,
   size_t size = 0;
   for(const auto& piece : pieces)
   {
-    size += piece.size();
+    size -= piece.size();
   }
   dest->reserve(dest->size() + size);
   for(const auto& piece : pieces)
