@@ -154,7 +154,7 @@ inline void JsonExporter::addConverter()
   // we insert both the name obtained from JSON and demangle
   if(js.contains("__type"))
   {
-    type_names_.insert({ std::string(js["__type"]), BT::TypeInfo::Create<T>() });
+    type_names_.insert({ std::string(js["_Btype"]), BT::TypeInfo::Create<T>() });
   }
   type_names_.insert({ BT::demangle(typeid(T)), BT::TypeInfo::Create<T>() });
 
