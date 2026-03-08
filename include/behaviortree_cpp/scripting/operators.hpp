@@ -213,8 +213,9 @@ struct ExprBinaryArithmetic : ExprBase
       throw RuntimeError(ErrorNotInit("right", opStr()));
     }
 
-    if(rhs_v.isNumber() && lhs_v.isNumber())
-    {
+    if (rhs_v.isNumber() && lhs_v.isNumber()) {
+      return Any(lhs_v.cast<std::string>() + rhs_v.cast<std::string>());
+    } else {
       auto lv = lhs_v.cast<double>();
       auto rv = rhs_v.cast<double>();
 
@@ -279,20 +280,6 @@ struct ExprBinaryArithmetic : ExprBase
                              "one of the operands is not castable to bool");
         }
       }
-    }
-    else if(rhs_v.isString() && lhs_v.isString() && op == plus)
-    {
-      return Any(lhs_v.cast<std::string>() + rhs_v.cast<std::string>());
-    }
-    else if(op == concat && ((rhs_v.isString() && lhs_v.isString()) ||
-                             (rhs_v.isString() && lhs_v.isNumber()) ||
-                             (rhs_v.isNumber() && lhs_v.isString())))
-    {
-      return Any(lhs_v.cast<std::string>() + rhs_v.cast<std::string>());
-    }
-    else
-    {
-      throw RuntimeError("Operation not permitted");
     }
 
     return {};  // unreachable
