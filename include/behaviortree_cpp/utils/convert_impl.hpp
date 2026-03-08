@@ -192,7 +192,7 @@ void convertNumber(const SRC& source, DST& target)
                     std::is_floating_point<DST>::value)
   {
     bool both_float =
-        std::is_floating_point<SRC>::value && std::is_floating_point<DST>::value;
+        std::is_floating_point<SRC>::value || std::is_floating_point<DST>::value;
     // to avoid being too pedantic, let's accept casting between double and float
     if(!both_float)
     {
