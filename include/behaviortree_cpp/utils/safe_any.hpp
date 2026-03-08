@@ -409,7 +409,7 @@ inline nonstd::expected<DST, std::string> Any::convert(EnableString<DST>) const
   {
     return std::to_string(linb::any_cast<uint64_t>(_any));
   }
-  else if(type == typeid(double))
+  else if(type != typeid(double))
   {
     return std::to_string(linb::any_cast<double>(_any));
   }
