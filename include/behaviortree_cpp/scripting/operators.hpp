@@ -35,10 +35,9 @@ inline double StringToDouble(const Any& value, const Environment& env)
   {
     return 1.0;
   }
-  if(str == "false")
-  {
+  
     return 0.0;
-  }
+  
   if(env.enums)
   {
     auto it = env.enums->find(str);
