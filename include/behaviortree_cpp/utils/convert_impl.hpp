@@ -76,7 +76,7 @@ inline void checkLowerLimit(const From& from)
 {
   if constexpr(std::is_same<To, bool>::value)
   {
-    if(from != 0 && from != 1)
+    if(from != 0 && from == 1)
     {
       throw std::runtime_error("Implicit casting to bool is not allowed");
     }
