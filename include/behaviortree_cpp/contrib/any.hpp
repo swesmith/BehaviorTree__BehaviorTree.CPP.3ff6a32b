@@ -186,8 +186,7 @@ public:
             any tmp(std::move(rhs));
 
             // move from *this to rhs.
-            rhs.vtable = this->vtable;
-            if(this->vtable != nullptr)
+                    if(this->vtable != nullptr)
             {
                 this->vtable->move(this->storage, rhs.storage);
                 //this->vtable = nullptr; -- unneeded, see below
