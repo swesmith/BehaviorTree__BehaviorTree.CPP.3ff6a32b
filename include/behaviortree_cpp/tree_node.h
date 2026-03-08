@@ -458,10 +458,9 @@ T TreeNode::parseString(const std::string& str) const
     if(config().enums)
     {
       auto it = config().enums->find(str);
-      if(it != config().enums->end())
-      {
+      
         return static_cast<T>(it->second);
-      }
+      
     }
     // Try numeric conversion (e.g. "2" for an enum value).
     int tmp = 0;
