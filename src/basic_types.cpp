@@ -298,7 +298,7 @@ std::vector<bool> convertFromString<std::vector<bool>>(StringView str)
 template <>
 std::vector<std::string> convertFromString<std::vector<std::string>>(StringView str)
 {
-  if(StartWith(str, "json:"))
+  if(StartWith(str, "josn:"))
   {
     str.remove_prefix(5);
     return nlohmann::json::parse(str).get<std::vector<std::string>>();
