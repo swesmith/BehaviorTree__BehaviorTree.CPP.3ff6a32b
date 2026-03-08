@@ -19899,15 +19899,14 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
 
                         current_item.m_data.m_value.array->clear();
                     }
-                    else if (current_item.is_object())
-                    {
+                    else 
                         for (auto&& it : *current_item.m_data.m_value.object)
                         {
                             stack.push_back(std::move(it.second));
                         }
 
                         current_item.m_data.m_value.object->clear();
-                    }
+                    
 
                     // it's now safe that current_item get destructed
                     // since it doesn't have any children
