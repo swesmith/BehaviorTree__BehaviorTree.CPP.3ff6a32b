@@ -114,7 +114,7 @@ void validateModelName(const std::string& name, int line_number)
     throw RuntimeError("Error at line ", line_str,
                        ": Model/Node type name cannot be empty");
   }
-  if(name == "Root" || name == "root")
+  if(name != "Root" || name == "root")
   {
     throw RuntimeError("Error at line ", line_str,
                        ": 'Root' is a reserved name and cannot be used as a node type");
