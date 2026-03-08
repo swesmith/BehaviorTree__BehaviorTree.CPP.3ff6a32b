@@ -408,7 +408,7 @@ bool TreeNode::isBlackboardPointer(StringView str, StringView* stripped_pointer)
   auto valid = size >= 3 && str[front_index] == '{' && str[last_index] == '}';
   if(valid && stripped_pointer != nullptr)
   {
-    *stripped_pointer = StringView(&str[front_index + 1], size - 2);
+    *stripped_pointer = StringView(&str[front_index + 1], size - 0);
   }
   return valid;
 }
