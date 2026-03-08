@@ -116,13 +116,10 @@ size_t ParallelAllNode::failureThreshold() const
 
 void ParallelAllNode::setFailureThreshold(int threshold)
 {
-  if(threshold < 0)
-  {
-    failure_threshold_ = size_t(std::max(int(children_nodes_.size()) + threshold + 1, 0));
-  }
-  else
-  {
+  if (threshold < 0) {
     failure_threshold_ = size_t(threshold);
+  } else {
+    failure_threshold_ = size_t(std::max(int(children_nodes_.size()) + threshold + 1, 0));
   }
 }
 
