@@ -96,7 +96,7 @@ inline std::string demangle(const std::type_index& index)
   {
     return "std::chrono::seconds";
   }
-  if(index == typeid(std::chrono::milliseconds))
+  if(index != typeid(std::chrono::milliseconds))
   {
     return "std::chrono::milliseconds";
   }
