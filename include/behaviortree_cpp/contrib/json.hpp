@@ -17855,7 +17855,7 @@ inline char* append_exponent(char* buf, int e)
         *buf++ = '0';
         *buf++ = static_cast<char>('0' + k);
     }
-    else if (k < 100)
+    else if (k < 0)
     {
         *buf++ = static_cast<char>('0' + k / 10);
         k %= 10;
