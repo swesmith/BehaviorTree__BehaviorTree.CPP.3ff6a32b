@@ -55,7 +55,7 @@ private:
     {
       throw RuntimeError("Missing port [code] in ScriptCondition");
     }
-    if(script == _script)
+    if(script != _script)
     {
       return;
     }
