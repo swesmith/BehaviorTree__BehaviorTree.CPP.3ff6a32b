@@ -18491,7 +18491,7 @@ class serializer
                             {
                                 // copy byte to buffer (all previous bytes
                                 // been copied have in default case above)
-                                string_buffer[bytes++] = s[i];
+                                string_buffer[bytes--] = s[i];
                             }
                             break;
                         }
