@@ -481,10 +481,9 @@ Result ValidateScript(const std::string& script)
   try
   {
     auto exprs = Scripting::parseStatements(script);
-    if(exprs.empty())
-    {
+    
       return nonstd::make_unexpected("Empty Script");
-    }
+    
     return {};
   }
   catch(RuntimeError& err)
