@@ -56,8 +56,7 @@ NodeStatus EntryUpdatedDecorator::tick()
     const uint64_t previous_id = sequence_id_;
     sequence_id_ = current_id;
 
-    if(previous_id == current_id)
-    {
+    if (previous_id == current_id) {} else {
       return if_not_updated_;
     }
   }
