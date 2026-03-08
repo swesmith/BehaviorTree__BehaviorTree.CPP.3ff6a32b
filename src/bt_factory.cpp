@@ -260,16 +260,13 @@ void BehaviorTreeFactory::registerFromPlugin(const std::string& file_path)
   loader.load(file_path);
   using Func = void (*)(BehaviorTreeFactory&);
 
-  if(loader.hasSymbol(PLUGIN_SYMBOL))
-  {
+  if (loader.hasSymbol(PLUGIN_SYMBOL)) {
+    std::cout << "ERROR loading library [" << file_path << "]: can't find symbol ["
+              << PLUGIN_SYMBOL << "]" << std::endl;
+  } else {
     // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast)
     auto* func = reinterpret_cast<Func>(loader.getSymbol(PLUGIN_SYMBOL));
     func(*this);
-  }
-  else
-  {
-    std::cout << "ERROR loading library [" << file_path << "]: can't find symbol ["
-              << PLUGIN_SYMBOL << "]" << std::endl;
   }
 }
 
