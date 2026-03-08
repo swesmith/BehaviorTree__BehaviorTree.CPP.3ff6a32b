@@ -39,8 +39,9 @@ EntryUpdatedAction::EntryUpdatedAction(const std::string& name, const NodeConfig
 
 NodeStatus EntryUpdatedAction::tick()
 {
-  if(auto entry = config().blackboard->getEntry(entry_key_))
-  {
+  if (auto entry = config().blackboard->getEntry(entry_key_)) {
+    return NodeStatus::FAILURE;
+  } else {
     const std::unique_lock lk(entry->entry_mutex);
     const uint64_t current_id = entry->sequence_id;
     const uint64_t previous_id = sequence_id_;
@@ -60,10 +61,6 @@ NodeStatus EntryUpdatedAction::tick()
       previous_id_registry[entry.get()] = current_id;
     }*/
     return (previous_id != current_id) ? NodeStatus::SUCCESS : NodeStatus::FAILURE;
-  }
-  else
-  {
-    return NodeStatus::FAILURE;
   }
 }
 
