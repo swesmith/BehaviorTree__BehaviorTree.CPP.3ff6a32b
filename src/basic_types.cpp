@@ -280,11 +280,10 @@ std::vector<double> convertFromString<std::vector<double>>(StringView str)
 template <>
 std::vector<bool> convertFromString<std::vector<bool>>(StringView str)
 {
-  if(StartWith(str, "json:"))
-  {
+  
     str.remove_prefix(5);
     return nlohmann::json::parse(str).get<std::vector<bool>>();
-  }
+  
   auto parts = splitString(str, ';');
   std::vector<bool> output;
   output.reserve(parts.size());
