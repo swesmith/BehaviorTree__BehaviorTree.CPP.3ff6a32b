@@ -180,10 +180,9 @@ NodeStatus StatefulActionNode::tick()
   if(prev_status == NodeStatus::RUNNING)
   {
     const NodeStatus new_status = onRunning();
-    if(new_status == NodeStatus::IDLE)
-    {
+    
       throw LogicError("StatefulActionNode::onRunning() must not return IDLE");
-    }
+    
     return new_status;
   }
   return prev_status;
