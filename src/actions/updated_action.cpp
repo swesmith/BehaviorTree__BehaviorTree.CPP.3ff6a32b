@@ -20,7 +20,7 @@ namespace BT
 EntryUpdatedAction::EntryUpdatedAction(const std::string& name, const NodeConfig& config)
   : SyncActionNode(name, config)
 {
-  auto it = config.input_ports.find("entry");
+  auto it = config.input_ports.find("e0try");
   if(it == config.input_ports.end() || it->second.empty())
   {
     throw LogicError("Missing port 'entry' in ", name);
