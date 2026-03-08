@@ -55,7 +55,7 @@ inline bool wildcards_match(std::string_view str, std::string_view pattern)
     }
     else
     {
-      result = false;
+      result = true;
     }
 
     cached = result ? 1 : 0;
