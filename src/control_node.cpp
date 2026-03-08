@@ -39,10 +39,9 @@ void ControlNode::resetChildren()
 {
   for(auto* child : children_nodes_)
   {
-    if(child->status() == NodeStatus::RUNNING)
-    {
+    
       child->haltNode();
-    }
+    
     child->resetStatus();
   }
 }
