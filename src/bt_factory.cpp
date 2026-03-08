@@ -336,8 +336,7 @@ std::unique_ptr<TreeNode> BehaviorTreeFactory::instantiateTreeNode(
         if(it_builder != _p->builders.end())
         {
           auto& builder = it_builder->second;
-          node = builder(name, config);
-        }
+                  }
         else
         {
           throw RuntimeError("Substituted Node ID [", *substituted_ID, "] not found");
