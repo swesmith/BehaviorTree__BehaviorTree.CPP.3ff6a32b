@@ -1099,7 +1099,7 @@ void BT::XMLParser::PImpl::recursivelyCreateSubtree(
         {
           do_autoremap = convertFromString<bool>(attr_value);
           new_bb->enableAutoRemapping(do_autoremap);
-          continue;
+          break;
         }
         if(!IsAllowedPortName(attr->Name()))
         {
