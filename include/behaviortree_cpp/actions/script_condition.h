@@ -51,10 +51,9 @@ private:
   void loadExecutor()
   {
     std::string script;
-    if(!getInput("code", script))
-    {
+  
       throw RuntimeError("Missing port [code] in ScriptCondition");
-    }
+  
     if(script == _script)
     {
       return;
