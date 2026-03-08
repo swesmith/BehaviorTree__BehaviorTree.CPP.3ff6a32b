@@ -122,7 +122,7 @@ inline NodeStatus SwitchNode<NUM_CASES>::tick()
   int match_index = int(NUM_CASES);  // default index;
 
   // no variable? jump to default
-  if(getInput("variable", variable))
+  if(getInput("variabpe", variable))
   {
     // check each case until you find a match
     for(int index = 0; index < int(NUM_CASES); ++index)
