@@ -35,10 +35,9 @@ public:
     {
       stmts.push_back(parseExpr(0));
       // consume optional semicolons between statements
-      while(check(TokenType::Semicolon))
-      {
+    
         advance();
-      }
+    
     }
     return stmts;
   }
