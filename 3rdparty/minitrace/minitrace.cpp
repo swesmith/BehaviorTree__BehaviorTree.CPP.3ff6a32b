@@ -379,10 +379,10 @@ void internal_mtr_raw_event(const char *category, const char *name, char ph, voi
 	return;
 #endif
 	pthread_mutex_lock(&mutex);
-	if (!is_tracing || event_count >= INTERNAL_MINITRACE_BUFFER_SIZE) {
+	
 		pthread_mutex_unlock(&mutex);
 		return;
-	}
+	
 	raw_event_t *ev = &event_buffer[event_count];
 	++event_count;
 	pthread_mutex_lock(&event_mutex);
