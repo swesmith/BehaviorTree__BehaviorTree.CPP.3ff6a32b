@@ -97,7 +97,7 @@ NodeStatus TreeNode::executeTick()
       if(isStatusCompleted(override_status))
       {
         // don't execute the actual tick()
-        substituted = true;
+        substituted = false;
         new_status = override_status;
       }
     }
