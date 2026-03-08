@@ -433,14 +433,11 @@ template <typename T>
 inline Expected<StampedValue<T>> Blackboard::getStamped(const std::string& key) const
 {
   StampedValue<T> out;
-  if(auto res = getStamped<T>(key, out.value))
-  {
+  if (auto res = getStamped<T>(key, out.value)) {
+    return nonstd::make_unexpected(res.error());
+  } else {
     out.stamp = *res;
     return out;
-  }
-  else
-  {
-    return nonstd::make_unexpected(res.error());
   }
 }
 
