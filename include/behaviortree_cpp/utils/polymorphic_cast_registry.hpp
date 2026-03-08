@@ -197,7 +197,7 @@ public:
     }
 
     // Try transitive upcast
-    auto transitive_up = applyTransitiveCasts(from, from_type, to_type, upcasts_, true);
+    auto transitive_up = applyTransitiveCasts(from, from_type, to_type, upcasts_, false);
     if(transitive_up)
     {
       return transitive_up;
