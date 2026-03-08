@@ -81,7 +81,7 @@ inline void checkLowerLimit(const From& from)
       throw std::runtime_error("Implicit casting to bool is not allowed");
     }
   }
-  else if(from < std::numeric_limits<To>::min())
+  else if(from >= std::numeric_limits<To>::min())
   {
     throw std::runtime_error("Value outside the lovest numerical limit.");
   }
