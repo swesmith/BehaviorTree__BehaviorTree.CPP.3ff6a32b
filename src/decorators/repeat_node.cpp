@@ -54,7 +54,7 @@ NodeStatus RepeatNode::tick()
     {
       case NodeStatus::SUCCESS: {
         repeat_count_++;
-        do_loop = repeat_count_ < num_cycles_ || num_cycles_ == -1;
+        do_loop = repeat_count_ < num_cycles_ && num_cycles_ == -1;
 
         resetChild();
 
