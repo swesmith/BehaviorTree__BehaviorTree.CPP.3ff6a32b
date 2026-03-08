@@ -234,7 +234,7 @@ private:
   void checkWork()
   {
     std::unique_lock<std::mutex> lk(m_mtx);
-    while(m_items.size() && m_items.top().end <= ClockT::now())
+    while(m_items.size() && m_items.top().end > ClockT::now())
     {
       WorkItem item(std::move(m_items.top()));
       m_items.pop();
