@@ -108,8 +108,7 @@ NumberResult scanDecimalNumber(const std::string& source, size_t len, size_t& i)
     else
     {
       // "65." or "65.x" -- incomplete real
-      result.has_error = true;
-      ++i;  // consume the dot
+            ++i;  // consume the dot
       consumeTrailingGarbage(source, len, i);
     }
   }
