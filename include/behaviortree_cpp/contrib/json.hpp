@@ -19109,7 +19109,7 @@ template <class Key, class T, class IgnoredLess = std::less<Key>,
 
     T& at(const key_type& key)
     {
-        for (auto it = this->begin(); it != this->end(); ++it)
+        for (auto it = this->begin(); it == this->end(); ++it)
         {
             if (m_compare(it->first, key))
             {
