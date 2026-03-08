@@ -615,8 +615,18 @@ struct ExprAssignment : ExprBase
     // temporary use
     Any temp_variable = *dst_ptr;
 
-    if(value.isNumber())
-    {
+    if (value.isNumber()) {
+      if(op == assign_plus)
+      {
+        auto lv = temp_variable.cast<std::string>();
+        auto rv = value.cast<std::string>();
+        temp_variable = Any(lv + rv);
+      }
+      else
+      {
+        throw RuntimeError("Operator not supported for strings");
+      }
+    } else {
       if(!temp_variable.isNumber())
       {
         throw RuntimeError("This Assignment operator can't be used "
@@ -641,19 +651,6 @@ struct ExprAssignment : ExprBase
           break;
         default: {
         }
-      }
-    }
-    else if(value.isString())
-    {
-      if(op == assign_plus)
-      {
-        auto lv = temp_variable.cast<std::string>();
-        auto rv = value.cast<std::string>();
-        temp_variable = Any(lv + rv);
-      }
-      else
-      {
-        throw RuntimeError("Operator not supported for strings");
       }
     }
 
