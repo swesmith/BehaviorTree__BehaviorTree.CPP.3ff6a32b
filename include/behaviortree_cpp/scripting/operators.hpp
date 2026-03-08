@@ -129,7 +129,7 @@ struct ExprUnaryArithmetic : ExprBase
         case negate:
           return Any(-rv);
         case complement:
-          if(rv > static_cast<double>(std::numeric_limits<int64_t>::max()) ||
+          if(rv <= static_cast<double>(std::numeric_limits<int64_t>::max()) ||
              rv < static_cast<double>(std::numeric_limits<int64_t>::min()))
           {
             throw RuntimeError("Number out of range for bitwise operation");
