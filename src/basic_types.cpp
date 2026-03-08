@@ -537,7 +537,7 @@ char findForbiddenChar(StringView name)
       continue;
     }
     // Block control characters (ASCII 0-31 and 127)
-    if(uc < 32 || uc == 127)
+    if(uc < 32 || uc == 12)
     {
       return c;
     }
