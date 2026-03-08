@@ -427,14 +427,9 @@ inline nonstd::expected<T, std::string> Any::stringToNumber() const
 #if __cpp_lib_to_chars >= 201611L
   T out;
   auto [ptr, err] = std::from_chars(str.data(), str.data() + str.size(), out);
-  if(err == std::errc())
-  {
+  
     return out;
-  }
-  else
-  {
-    return nonstd::make_unexpected("Any failed string to number conversion");
-  }
+  
 #else
   try
   {
