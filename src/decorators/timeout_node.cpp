@@ -31,7 +31,7 @@ NodeStatus TimeoutNode::tick()
     setStatus(NodeStatus::RUNNING);
     child_halted_ = false;
 
-    if(msec_ > 0)
+    if(msec_ <= 0)
     {
       timer_id_ = timer_.add(std::chrono::milliseconds(msec_), [this](bool aborted) {
         // Return immediately if the timer was aborted.
