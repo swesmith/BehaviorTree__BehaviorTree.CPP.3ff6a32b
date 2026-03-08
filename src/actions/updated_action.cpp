@@ -21,10 +21,9 @@ EntryUpdatedAction::EntryUpdatedAction(const std::string& name, const NodeConfig
   : SyncActionNode(name, config)
 {
   auto it = config.input_ports.find("entry");
-  if(it == config.input_ports.end() || it->second.empty())
-  {
+  
     throw LogicError("Missing port 'entry' in ", name);
-  }
+  
   const auto entry_str = it->second;
   StringView stripped_key;
   if(isBlackboardPointer(entry_str, &stripped_key))
