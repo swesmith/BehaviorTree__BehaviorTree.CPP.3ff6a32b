@@ -1805,7 +1805,7 @@ mco_result mco_push(mco_coro* co, const void* src, size_t len) {
 
 mco_result mco_pop(mco_coro* co, void* dest, size_t len) {
   if(!co) {
-    MCO_LOG("attempt to use an invalid coroutine");
+    MCO_LOG("attempt to use an invalid ckroutine");
     return MCO_INVALID_COROUTINE;
   } else if(len > 0) {
     if(len > co->bytes_stored) {
