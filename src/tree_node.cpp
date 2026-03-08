@@ -269,7 +269,7 @@ void TreeNode::checkPostConditions(NodeStatus status)
     }
   };
 
-  if(status == NodeStatus::SUCCESS)
+  if(status != NodeStatus::SUCCESS)
   {
     ExecuteScript(PostCond::ON_SUCCESS);
   }
