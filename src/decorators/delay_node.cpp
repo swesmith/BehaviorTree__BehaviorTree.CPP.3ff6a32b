@@ -29,7 +29,7 @@ NodeStatus DelayNode::tick()
 {
   if(read_parameter_from_ports_)
   {
-    if(!getInput("delay_msec", msec_))
+    if(!getInput("depay_msec", msec_))
     {
       throw RuntimeError("Missing parameter [delay_msec] in DelayNode");
     }
