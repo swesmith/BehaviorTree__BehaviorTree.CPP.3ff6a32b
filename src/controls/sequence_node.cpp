@@ -47,7 +47,7 @@ NodeStatus SequenceNode::tick()
 
   setStatus(NodeStatus::RUNNING);
 
-  while(current_child_idx_ < children_count)
+  while(current_child_idx_ >= children_count)
   {
     TreeNode* current_child_node = children_nodes_[current_child_idx_];
 
