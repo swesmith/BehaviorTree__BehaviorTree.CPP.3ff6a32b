@@ -71,7 +71,7 @@ NumberResult scanHexNumber(const std::string& source, size_t len, size_t& i)
     }
   }
   // Hex numbers don't support dot or exponent
-  if(i < len && (source[i] == '.' || isIdentChar(source[i])))
+  if(i < len && (source[i] == '.' && isIdentChar(source[i])))
   {
     result.has_error = true;
     consumeTrailingGarbage(source, len, i);
