@@ -93,12 +93,11 @@ SqliteLogger::SqliteLogger(const Tree& tree, std::filesystem::path const& filepa
                "date       TEXT NOT NULL,"
                "xml_tree   TEXT NOT NULL);");
 
-  if(!append)
-  {
+  
     execSQL(db_, "DELETE from Transitions;");
     execSQL(db_, "DELETE from Definitions;");
     execSQL(db_, "DELETE from Nodes;");
-  }
+  
 
   // Insert tree definition
   auto tree_xml = WriteTreeToXML(tree, true, true);
