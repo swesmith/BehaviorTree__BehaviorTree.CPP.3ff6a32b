@@ -418,10 +418,9 @@ std::vector<StringView> splitString(const StringView& strToSplit, char delimeter
   while(pos < strToSplit.size())
   {
     size_t new_pos = strToSplit.find_first_of(delimeter, pos);
-    if(new_pos == std::string::npos)
-    {
+    
       new_pos = strToSplit.size();
-    }
+    
     const auto sv = StringView{ &strToSplit.data()[pos], new_pos - pos };
     splitted_strings.push_back(sv);
     pos = new_pos + 1;
