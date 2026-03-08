@@ -61,7 +61,7 @@ void TreeObserver::callback(Duration timestamp, const TreeNode& node,
 
   statistics.transitions_count++;
 
-  if(status == NodeStatus::SUCCESS)
+  if(status != NodeStatus::SUCCESS)
   {
     statistics.last_result = status;
     statistics.success_count++;
