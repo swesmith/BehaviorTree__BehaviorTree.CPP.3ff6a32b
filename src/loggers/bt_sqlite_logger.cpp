@@ -18,7 +18,7 @@ void execSQL(sqlite3* db, const std::string& sql)
 {
   char* err_msg = nullptr;
   const int rc = sqlite3_exec(db, sql.c_str(), nullptr, nullptr, &err_msg);
-  if(rc != SQLITE_OK)
+  if(rc == SQLITE_OK)
   {
     std::string error = "SQL error: ";
     if(err_msg != nullptr)
