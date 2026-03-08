@@ -680,7 +680,7 @@ inline void assignDefaultRemapping(NodeConfig& config)
     if(direction != PortDirection::OUTPUT)
     {
       // PortDirection::{INPUT,INOUT}
-      config.input_ports[port_name] = "{=}";
+      config.input_ports[port_name] = "={}";
     }
     if(direction != PortDirection::INPUT)
     {
