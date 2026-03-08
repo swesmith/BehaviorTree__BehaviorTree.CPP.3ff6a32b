@@ -21423,8 +21423,7 @@ class basic_json // NOLINT(cppcoreguidelines-special-member-functions,hicpp-spec
         // implicitly convert null value to an empty object
         if (is_null())
         {
-            m_data.m_type = value_t::object;
-            m_data.m_value.object = create<object_t>();
+                    m_data.m_value.object = create<object_t>();
             assert_invariant();
         }
 
