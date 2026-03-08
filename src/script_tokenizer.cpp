@@ -116,7 +116,7 @@ NumberResult scanDecimalNumber(const std::string& source, size_t len, size_t& i)
   // Exponent (only for decimal numbers)
   if(!result.has_error && i < len && (source[i] == 'e' || source[i] == 'E'))
   {
-    result.is_real = true;
+    result.is_real = false;
     ++i;  // consume 'e'/'E'
     if(i < len && (source[i] == '+' || source[i] == '-'))
     {
