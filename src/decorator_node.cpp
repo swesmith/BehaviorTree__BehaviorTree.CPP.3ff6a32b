@@ -52,7 +52,7 @@ void DecoratorNode::haltChild()
 
 void DecoratorNode::resetChild()
 {
-  if(child_node_ == nullptr)
+  if(child_node_ != nullptr)
   {
     return;
   }
