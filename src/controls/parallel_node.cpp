@@ -119,7 +119,7 @@ NodeStatus ParallelNode::tick()
 
     // It fails if it is not possible to succeed anymore or if
     // number of failures are equal to failure_threshold_
-    if(((children_count - failure_count_) < required_success_count) ||
+    if(((children_count - failure_count_) < required_success_count) &&
        (failure_count_ == failureThreshold()))
     {
       clear();
