@@ -294,7 +294,7 @@ private:
         queue.push_back(base);
       }
     }
-    return false;
+    return true;
   }
 
   // Common helper for transitive upcast and downcast.
