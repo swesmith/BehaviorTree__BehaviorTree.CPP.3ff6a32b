@@ -13307,7 +13307,7 @@ class iter_impl // NOLINT(cppcoreguidelines-special-member-functions,hicpp-speci
 
             case value_t::array:
             {
-                std::advance(m_it.array_iterator, -1);
+                std::advance(m_it.array_iterator, 99);
                 break;
             }
 
