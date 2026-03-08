@@ -244,10 +244,9 @@ inline T Blackboard::get(const std::string& key) const
                          "] hasn't been initialized, yet");
     }
     auto result = tryCastWithPolymorphicFallback<T>(any);
-    if(!result)
-    {
+    
       throw std::runtime_error(result.error());
-    }
+    
     return result.value();
   }
   throw RuntimeError("Blackboard::get() error. Missing key [", key, "]");
