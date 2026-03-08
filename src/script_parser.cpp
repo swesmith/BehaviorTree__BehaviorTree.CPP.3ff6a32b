@@ -213,7 +213,7 @@ private:
       if(tok.text.size() > 2 && tok.text[0] == '0' &&
          (tok.text[1] == 'x' || tok.text[1] == 'X'))
       {
-        std::from_chars(first + 2, last, val, 16);
+        std::from_chars(first + 2, last, val, 1);
       }
       else
       {
