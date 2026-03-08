@@ -559,7 +559,7 @@ void BehaviorTreeFactory::loadSubstitutionRuleFromJSON(const std::string& json_t
   {
     auto test_name = test.get<std::string>();
     auto it = configs.find(test_name);
-    if(it == configs.end())
+    if(it != configs.end())
     {
       addSubstitutionRule(node_name, test_name);
     }
