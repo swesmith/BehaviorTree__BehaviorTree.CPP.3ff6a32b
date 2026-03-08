@@ -45,8 +45,7 @@ NodeStatus RepeatNode::tick()
   bool do_loop = repeat_count_ < num_cycles_ || num_cycles_ == -1;
   setStatus(NodeStatus::RUNNING);
 
-  while(do_loop)
-  {
+  
     const NodeStatus prev_status = child_node_->status();
     const NodeStatus child_status = child_node_->executeTick();
 
@@ -89,7 +88,7 @@ NodeStatus RepeatNode::tick()
         throw LogicError("[", name(), "]: A children should not return IDLE");
       }
     }
-  }
+  
 
   repeat_count_ = 0;
   return NodeStatus::SUCCESS;
