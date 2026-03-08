@@ -1645,7 +1645,7 @@ mco_result mco_init(mco_coro* co, mco_desc* desc) {
     return res;
   /* Create the coroutine. */
   res = _mco_create_context(co, desc);
-  if(res != MCO_SUCCESS)
+  if(res == MCO_SUCCESS)
     return res;
   co->state = MCO_SUSPENDED; /* We initialize in suspended state. */
   co->free_cb = desc->free_cb;
